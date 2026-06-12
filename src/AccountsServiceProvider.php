@@ -1,22 +1,22 @@
 <?php
 
-namespace Devdojo\Profiles;
+namespace Devdojo\Accounts;
 
-use Devdojo\Profiles\Livewire\BillingTab;
-use Devdojo\Profiles\Livewire\ProfileDetails;
-use Devdojo\Profiles\Livewire\Security;
-use Devdojo\Profiles\Livewire\UserButton;
-use Devdojo\Profiles\Livewire\UserProfile;
-use Devdojo\Profiles\Livewire\UserProfilePage;
+use Devdojo\Accounts\Livewire\BillingTab;
+use Devdojo\Accounts\Livewire\ProfileDetails;
+use Devdojo\Accounts\Livewire\Security;
+use Devdojo\Accounts\Livewire\UserButton;
+use Devdojo\Accounts\Livewire\UserProfile;
+use Devdojo\Accounts\Livewire\UserProfilePage;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
 
-class ProfilesServiceProvider extends ServiceProvider
+class AccountsServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__.'/../config/profiles.php', 'devdojo.profiles');
+        $this->mergeConfigFrom(__DIR__.'/../config/accounts.php', 'devdojo.accounts');
 
         // Legacy configs (dynamic key/value profile fields + privacy) keep
         // their original top-level keys so existing references still work.
@@ -26,32 +26,32 @@ class ProfilesServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $this->loadViewsFrom(__DIR__.'/../resources/views', 'profiles');
-        $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'profiles');
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'accounts');
+        $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'accounts');
 
         if ($this->app->runningInConsole()) {
             $this->publishes([
-                __DIR__.'/../config/profiles.php' => config_path('devdojo/profiles.php'),
+                __DIR__.'/../config/accounts.php' => config_path('devdojo/accounts.php'),
                 __DIR__.'/../config/profile.php' => config_path('profile.php'),
                 __DIR__.'/../config/privacy.php' => config_path('privacy.php'),
-            ], 'profiles:config');
+            ], 'accounts:config');
 
             $this->publishes([
                 __DIR__.'/../database/migrations' => database_path('migrations'),
-            ], 'profiles:migrations');
+            ], 'accounts:migrations');
 
             $this->publishes([
-                __DIR__.'/../resources/views' => resource_path('views/vendor/profiles'),
-            ], 'profiles:views');
+                __DIR__.'/../resources/views' => resource_path('views/vendor/accounts'),
+            ], 'accounts:views');
 
             $this->publishes([
-                __DIR__.'/../resources/lang' => lang_path('vendor/profiles'),
-            ], 'profiles:lang');
+                __DIR__.'/../resources/lang' => lang_path('vendor/accounts'),
+            ], 'accounts:lang');
         }
 
         // Feature toggle — default-on when no foundation config is present,
         // so the package still works standalone.
-        if (! config('foundation.features.profiles', true)) {
+        if (! config('foundation.features.accounts', true)) {
             return;
         }
 
@@ -61,23 +61,23 @@ class ProfilesServiceProvider extends ServiceProvider
             $this->registerLivewireComponents();
         }
 
-        if (config('devdojo.profiles.routes.enabled', true)) {
+        if (config('devdojo.accounts.routes.enabled', true)) {
             $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
         }
 
-        Blade::anonymousComponentPath(__DIR__.'/../resources/views/components', 'profiles');
+        Blade::anonymousComponentPath(__DIR__.'/../resources/views/components', 'accounts');
     }
 
     protected function registerLivewireComponents(): void
     {
-        Livewire::component('profiles.user-profile', UserProfile::class);
+        Livewire::component('accounts.user-profile', UserProfile::class);
         // The full-page variant is mounted by class from the package route;
         // without a registered alias Livewire cannot resolve the component
         // name in the page snapshot on subsequent update requests.
-        Livewire::component('profiles.user-profile-page', UserProfilePage::class);
-        Livewire::component('profiles.profile-details', ProfileDetails::class);
-        Livewire::component('profiles.security', Security::class);
-        Livewire::component('profiles.billing', BillingTab::class);
-        Livewire::component('profiles.user-button', UserButton::class);
+        Livewire::component('accounts.user-profile-page', UserProfilePage::class);
+        Livewire::component('accounts.profile-details', ProfileDetails::class);
+        Livewire::component('accounts.security', Security::class);
+        Livewire::component('accounts.billing', BillingTab::class);
+        Livewire::component('accounts.user-button', UserButton::class);
     }
 }

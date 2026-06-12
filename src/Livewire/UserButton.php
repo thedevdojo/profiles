@@ -1,8 +1,8 @@
 <?php
 
-namespace Devdojo\Profiles\Livewire;
+namespace Devdojo\Accounts\Livewire;
 
-use Devdojo\Profiles\Profiles;
+use Devdojo\Accounts\Accounts;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Livewire\Component;
@@ -10,7 +10,7 @@ use Livewire\Component;
 /**
  * The avatar dropdown: identity header, "Manage account", custom menu items
  * from config, and sign out. Set mode="modal" to open the account area in a
- * modal (requires <x-profiles::user-profile-modal /> on the page) instead of
+ * modal (requires <x-accounts::user-profile-modal /> on the page) instead of
  * navigating to the profile page.
  */
 class UserButton extends Component
@@ -32,10 +32,10 @@ class UserButton extends Component
 
     public function render()
     {
-        return view('profiles::livewire.user-button', [
+        return view('accounts::livewire.user-button', [
             'user' => auth()->user(),
-            'profileUrl' => Profiles::url(),
-            'menu' => (array) config('devdojo.profiles.user_button.menu', []),
+            'profileUrl' => Accounts::url(),
+            'menu' => (array) config('devdojo.accounts.user_button.menu', []),
         ]);
     }
 }

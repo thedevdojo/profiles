@@ -1,8 +1,8 @@
 <?php
 
-namespace Devdojo\Profiles\Traits;
+namespace Devdojo\Accounts\Traits;
 
-use Devdojo\Profiles\Models\ProfileKeyValue;
+use Devdojo\Accounts\Models\ProfileKeyValue;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 trait HasProfileKeyValues

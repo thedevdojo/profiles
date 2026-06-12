@@ -1,6 +1,6 @@
 <?php
 
-namespace Devdojo\Profiles\Events;
+namespace Devdojo\Accounts\Events;
 
 use Illuminate\Foundation\Events\Dispatchable;
 

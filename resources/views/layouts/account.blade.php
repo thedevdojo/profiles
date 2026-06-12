@@ -8,7 +8,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? __('profiles::ui.nav.title') }} · {{ config('app.name') }}</title>
+    <title>{{ $title ?? __('accounts::ui.nav.title') }} · {{ config('app.name') }}</title>
 
     <style>[x-cloak] { display: none !important; }</style>
 

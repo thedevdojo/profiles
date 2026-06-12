@@ -1,9 +1,9 @@
 <?php
 
-namespace Devdojo\Profiles\Tests;
+namespace Devdojo\Accounts\Tests;
 
-use Devdojo\Profiles\ProfilesServiceProvider;
-use Devdojo\Profiles\Tests\Fixtures\User;
+use Devdojo\Accounts\AccountsServiceProvider;
+use Devdojo\Accounts\Tests\Fixtures\User;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use Livewire\LivewireServiceProvider;
@@ -15,7 +15,7 @@ abstract class TestCase extends BaseTestCase
     {
         return [
             LivewireServiceProvider::class,
-            ProfilesServiceProvider::class,
+            AccountsServiceProvider::class,
         ];
     }
 

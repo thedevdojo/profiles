@@ -1,14 +1,14 @@
 <?php
 
-namespace Devdojo\Profiles\Livewire;
+namespace Devdojo\Accounts\Livewire;
 
-use Devdojo\Profiles\Profiles;
+use Devdojo\Accounts\Accounts;
 use Livewire\Component;
 
 /**
  * The account area shell: sidebar navigation + the active tab. Embed it
- * anywhere with <livewire:profiles.user-profile /> or render it inside the
- * provided modal with <x-profiles::user-profile-modal />.
+ * anywhere with <livewire:accounts.user-profile /> or render it inside the
+ * provided modal with <x-accounts::user-profile-modal />.
  */
 class UserProfile extends Component
 {
@@ -20,29 +20,29 @@ class UserProfile extends Component
 
     public function mount(?string $tab = null): void
     {
-        $slugs = array_column(Profiles::pages(), 'slug');
+        $slugs = array_column(Accounts::pages(), 'slug');
 
         $this->tab = ($tab && in_array($tab, $slugs, true)) ? $tab : 'profile';
     }
 
     public function switchTab(string $slug): void
     {
-        if (! Profiles::page($slug)) {
+        if (! Accounts::page($slug)) {
             return;
         }
 
         $this->tab = $slug;
 
-        if ($this->standalone && ($url = Profiles::url($slug === 'profile' ? null : $slug))) {
-            $this->dispatch('profiles-url-changed', url: $url);
+        if ($this->standalone && ($url = Accounts::url($slug === 'profile' ? null : $slug))) {
+            $this->dispatch('accounts-url-changed', url: $url);
         }
     }
 
     public function render()
     {
-        return view('profiles::livewire.user-profile', [
-            'pages' => Profiles::pages(),
-            'activePage' => Profiles::page($this->tab) ?? Profiles::page('profile'),
+        return view('accounts::livewire.user-profile', [
+            'pages' => Accounts::pages(),
+            'activePage' => Accounts::page($this->tab) ?? Accounts::page('profile'),
         ]);
     }
 }

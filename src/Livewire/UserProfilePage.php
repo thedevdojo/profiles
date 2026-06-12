@@ -1,6 +1,6 @@
 <?php
 
-namespace Devdojo\Profiles\Livewire;
+namespace Devdojo\Accounts\Livewire;
 
 /**
  * The full-page mount of the account area, used by the package route at
@@ -13,8 +13,8 @@ class UserProfilePage extends UserProfile
     public function render()
     {
         return parent::render()
-            ->layout(config('devdojo.profiles.routes.layout') ?: 'profiles::layouts.account', [
-                'title' => __('profiles::ui.nav.title'),
+            ->layout(config('devdojo.accounts.routes.layout') ?: 'accounts::layouts.account', [
+                'title' => __('accounts::ui.nav.title'),
             ]);
     }
 }

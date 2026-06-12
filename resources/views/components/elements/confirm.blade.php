@@ -4,7 +4,7 @@
     'line2' => null,
 ])
 
-<x-profiles::elements.form-card {{ $attributes }}>
+<x-accounts::elements.form-card {{ $attributes }}>
     <h4 class="text-[0.8125rem] font-semibold text-zinc-900 dark:text-zinc-100">{{ $title }}</h4>
 
     @if ($line1)
@@ -20,4 +20,4 @@
     <div class="mt-4 flex items-center justify-end gap-2">
         {{ $actions }}
     </div>
-</x-profiles::elements.form-card>
+</x-accounts::elements.form-card>

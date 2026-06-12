@@ -1,7 +1,7 @@
 <?php
 
-use Devdojo\Profiles\Support\Device;
-use Devdojo\Profiles\Support\InitialsAvatar;
+use Devdojo\Accounts\Support\Device;
+use Devdojo\Accounts\Support\InitialsAvatar;
 
 it('parses a macOS Chrome user agent', function () {
     $device = Device::parse('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36');

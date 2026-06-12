@@ -1,11 +1,11 @@
 <?php
 
-namespace Devdojo\Profiles\Traits;
+namespace Devdojo\Accounts\Traits;
 
-use Devdojo\Profiles\Events\AvatarRemoved;
-use Devdojo\Profiles\Events\AvatarUpdated;
-use Devdojo\Profiles\Models\PendingEmailChange;
-use Devdojo\Profiles\Support\InitialsAvatar;
+use Devdojo\Accounts\Events\AvatarRemoved;
+use Devdojo\Accounts\Events\AvatarUpdated;
+use Devdojo\Accounts\Models\PendingEmailChange;
+use Devdojo\Accounts\Support\InitialsAvatar;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -29,7 +29,7 @@ trait HasProfile
                 return $avatar;
             }
 
-            return Storage::disk(config('devdojo.profiles.avatar.disk', 'public'))->url($avatar);
+            return Storage::disk(config('devdojo.accounts.avatar.disk', 'public'))->url($avatar);
         }
 
         if (method_exists($this, 'socialProviders')) {
@@ -75,8 +75,8 @@ trait HasProfile
      */
     public function updateProfileAvatar(UploadedFile $file): void
     {
-        $disk = config('devdojo.profiles.avatar.disk', 'public');
-        $directory = config('devdojo.profiles.avatar.directory', 'avatars');
+        $disk = config('devdojo.accounts.avatar.disk', 'public');
+        $directory = config('devdojo.accounts.avatar.directory', 'avatars');
 
         $previous = $this->hasUploadedAvatar()
             ? ($this->getRawOriginal('avatar') ?? $this->attributes['avatar'])
@@ -99,7 +99,7 @@ trait HasProfile
     public function removeProfileAvatar(): void
     {
         if ($this->hasUploadedAvatar()) {
-            Storage::disk(config('devdojo.profiles.avatar.disk', 'public'))
+            Storage::disk(config('devdojo.accounts.avatar.disk', 'public'))
                 ->delete($this->getRawOriginal('avatar') ?? $this->attributes['avatar']);
         }
 

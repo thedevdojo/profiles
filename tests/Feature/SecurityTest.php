@@ -1,8 +1,8 @@
 <?php
 
-use Devdojo\Profiles\Events\AccountDeleted;
-use Devdojo\Profiles\Events\PasswordUpdated;
-use Devdojo\Profiles\Livewire\Security;
+use Devdojo\Accounts\Events\AccountDeleted;
+use Devdojo\Accounts\Events\PasswordUpdated;
+use Devdojo\Accounts\Livewire\Security;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
@@ -163,7 +163,7 @@ it('deletes the account with phrase and password', function () {
 });
 
 it('blocks account deletion when the feature is disabled', function () {
-    config(['devdojo.profiles.features.delete_account' => false]);
+    config(['devdojo.accounts.features.delete_account' => false]);
     loginAsUser();
 
     Livewire::test(Security::class)

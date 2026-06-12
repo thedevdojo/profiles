@@ -3,4 +3,4 @@
     'mode' => 'page',
 ])
 
-<livewire:profiles.user-button :show-name="$showName" :mode="$mode" />
+<livewire:accounts.user-button :show-name="$showName" :mode="$mode" />

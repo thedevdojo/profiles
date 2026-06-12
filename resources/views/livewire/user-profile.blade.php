@@ -2,16 +2,16 @@
     class="pf-card relative w-full overflow-hidden rounded-2xl border border-zinc-950/[0.08] bg-white text-[0.8125rem] text-zinc-950 shadow-[0_8px_30px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-zinc-900 dark:text-white"
     @if ($standalone)
         x-data
-        x-on:profiles-url-changed.window="window.history.replaceState({}, '', $event.detail.url)"
+        x-on:accounts-url-changed.window="window.history.replaceState({}, '', $event.detail.url)"
     @endif
 >
-    @if (session('profiles.success') || session('profiles.error'))
+    @if (session('accounts.success') || session('accounts.error'))
         <div @class([
             'border-b px-5 py-2.5 text-[0.8125rem]',
-            'border-emerald-600/10 bg-emerald-50 text-emerald-700 dark:border-emerald-400/10 dark:bg-emerald-950/40 dark:text-emerald-400' => session('profiles.success'),
-            'border-red-600/10 bg-red-50 text-red-700 dark:border-red-400/10 dark:bg-red-950/40 dark:text-red-400' => session('profiles.error'),
+            'border-emerald-600/10 bg-emerald-50 text-emerald-700 dark:border-emerald-400/10 dark:bg-emerald-950/40 dark:text-emerald-400' => session('accounts.success'),
+            'border-red-600/10 bg-red-50 text-red-700 dark:border-red-400/10 dark:bg-red-950/40 dark:text-red-400' => session('accounts.error'),
         ])>
-            {{ session('profiles.success') ?? session('profiles.error') }}
+            {{ session('accounts.success') ?? session('accounts.error') }}
         </div>
     @endif
 
@@ -20,8 +20,8 @@
         {{-- Sidebar --}}
         <aside class="pf-sidebar shrink-0 border-b border-zinc-950/[0.06] bg-zinc-50/80 px-4 py-5 dark:border-white/[0.06] dark:bg-white/[0.02] sm:w-56 sm:border-b-0 sm:border-r sm:px-4 sm:py-6">
             <div class="px-2">
-                <h2 class="text-[1.0625rem] font-bold tracking-tight">{{ __('profiles::ui.nav.title') }}</h2>
-                <p class="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{{ __('profiles::ui.nav.subtitle') }}</p>
+                <h2 class="text-[1.0625rem] font-bold tracking-tight">{{ __('accounts::ui.nav.title') }}</h2>
+                <p class="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{{ __('accounts::ui.nav.subtitle') }}</p>
             </div>
 
             {{-- Mobile nav --}}
@@ -59,7 +59,7 @@
             </div>
 
             {{-- Desktop nav --}}
-            <nav class="mt-5 hidden space-y-0.5 sm:block" aria-label="{{ __('profiles::ui.nav.title') }}">
+            <nav class="mt-5 hidden space-y-0.5 sm:block" aria-label="{{ __('accounts::ui.nav.title') }}">
                 @foreach ($pages as $page)
                     <button
                         type="button"
@@ -81,7 +81,7 @@
         {{-- Content --}}
         <div class="pf-content min-w-0 flex-1 px-5 py-6 sm:px-8 sm:py-7">
             @if ($activePage['component'])
-                @livewire($activePage['component'], [], key('profiles-tab-'.$activePage['slug']))
+                @livewire($activePage['component'], [], key('accounts-tab-'.$activePage['slug']))
             @elseif ($activePage['view'])
                 @include($activePage['view'])
             @endif

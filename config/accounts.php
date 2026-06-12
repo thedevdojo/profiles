@@ -104,7 +104,7 @@ return [
     | User Button
     |--------------------------------------------------------------------------
     |
-    | Extra menu items for the <x-profiles::user-button /> dropdown. Each
+    | Extra menu items for the <x-accounts::user-button /> dropdown. Each
     | item: ['label' => 'Dashboard', 'url' => '/dashboard', 'icon' => '<svg…>'].
     |
     */

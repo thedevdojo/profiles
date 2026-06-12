@@ -1,8 +1,8 @@
 <?php
 
-namespace Devdojo\Profiles\Tests\Fixtures;
+namespace Devdojo\Accounts\Tests\Fixtures;
 
-use Devdojo\Profiles\Traits\HasProfile;
+use Devdojo\Accounts\Traits\HasProfile;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable

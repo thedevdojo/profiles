@@ -13,7 +13,7 @@
 
     $url = method_exists($user, 'profileAvatarUrl')
         ? $user->profileAvatarUrl()
-        : \Devdojo\Profiles\Support\InitialsAvatar::generate($user->name ?? $user->email ?? '?');
+        : \Devdojo\Accounts\Support\InitialsAvatar::generate($user->name ?? $user->email ?? '?');
 @endphp
 
 <img

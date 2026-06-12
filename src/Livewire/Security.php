@@ -1,6 +1,6 @@
 <?php
 
-namespace Devdojo\Profiles\Livewire;
+namespace Devdojo\Accounts\Livewire;
 
 use BaconQrCode\Renderer\Image\SvgImageBackEnd;
 use BaconQrCode\Renderer\ImageRenderer;
@@ -9,14 +9,14 @@ use BaconQrCode\Writer;
 use Carbon\Carbon;
 use Devdojo\Auth\Actions\TwoFactorAuth\DisableTwoFactorAuthentication;
 use Devdojo\Auth\Actions\TwoFactorAuth\GenerateNewRecoveryCodes;
-use Devdojo\Profiles\Events\AccountDeleted;
-use Devdojo\Profiles\Events\PasswordUpdated;
-use Devdojo\Profiles\Events\RecoveryCodesRegenerated;
-use Devdojo\Profiles\Events\SessionRevoked;
-use Devdojo\Profiles\Events\TwoFactorEnabled;
-use Devdojo\Profiles\Profiles;
-use Devdojo\Profiles\Support\Device;
-use Devdojo\Profiles\Support\PasswordRules;
+use Devdojo\Accounts\Events\AccountDeleted;
+use Devdojo\Accounts\Events\PasswordUpdated;
+use Devdojo\Accounts\Events\RecoveryCodesRegenerated;
+use Devdojo\Accounts\Events\SessionRevoked;
+use Devdojo\Accounts\Events\TwoFactorEnabled;
+use Devdojo\Accounts\Accounts;
+use Devdojo\Accounts\Support\Device;
+use Devdojo\Accounts\Support\PasswordRules;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -94,7 +94,7 @@ class Security extends Component
 
     public function savePassword(): void
     {
-        abort_unless(Profiles::feature('password'), 403);
+        abort_unless(Accounts::feature('password'), 403);
 
         $user = $this->user();
 
@@ -105,7 +105,7 @@ class Security extends Component
         }
 
         $messages = [
-            'current_password.current_password' => __('profiles::ui.security.password.current_invalid'),
+            'current_password.current_password' => __('accounts::ui.security.password.current_invalid'),
         ];
 
         $this->validate($rules, $messages);
@@ -123,7 +123,7 @@ class Security extends Component
         event(new PasswordUpdated($user->fresh()));
 
         $this->resetForms();
-        $this->status['password'] = __('profiles::ui.security.password.updated');
+        $this->status['password'] = __('accounts::ui.security.password.updated');
     }
 
     /*
@@ -134,7 +134,7 @@ class Security extends Component
 
     public function enableTwoFactor(): void
     {
-        abort_unless(Profiles::twoFactorAvailable(), 403);
+        abort_unless(Accounts::twoFactorAvailable(), 403);
 
         $google2fa = new Google2FA;
 
@@ -148,7 +148,7 @@ class Security extends Component
 
     public function confirmTwoFactor(): void
     {
-        abort_unless(Profiles::twoFactorAvailable(), 403);
+        abort_unless(Accounts::twoFactorAvailable(), 403);
 
         $this->validate(['twoFactorCode' => ['required', 'digits:6']]);
 
@@ -158,7 +158,7 @@ class Security extends Component
         $google2fa = new Google2FA;
 
         if (! $google2fa->verifyKey($secret, $this->twoFactorCode)) {
-            $this->addError('twoFactorCode', __('profiles::ui.security.two_factor.invalid_code'));
+            $this->addError('twoFactorCode', __('accounts::ui.security.two_factor.invalid_code'));
 
             return;
         }
@@ -174,12 +174,12 @@ class Security extends Component
 
         $this->recoveryCodes = $codes->all();
         $this->open = 'two-factor-codes';
-        $this->status['two-factor'] = __('profiles::ui.security.two_factor.enabled');
+        $this->status['two-factor'] = __('accounts::ui.security.two_factor.enabled');
     }
 
     public function regenerateRecoveryCodes(): void
     {
-        abort_unless(Profiles::twoFactorAvailable() && $this->twoFactorEnabled(), 403);
+        abort_unless(Accounts::twoFactorAvailable() && $this->twoFactorEnabled(), 403);
 
         $codes = $this->generateRecoveryCodes();
 
@@ -195,7 +195,7 @@ class Security extends Component
 
     public function disableTwoFactor(): void
     {
-        abort_unless(Profiles::twoFactorAvailable(), 403);
+        abort_unless(Accounts::twoFactorAvailable(), 403);
 
         $user = $this->user();
 
@@ -210,7 +210,7 @@ class Security extends Component
         }
 
         $this->resetForms();
-        $this->status['two-factor'] = __('profiles::ui.security.two_factor.removed');
+        $this->status['two-factor'] = __('accounts::ui.security.two_factor.removed');
     }
 
     public function twoFactorEnabled(): bool
@@ -271,7 +271,7 @@ class Security extends Component
 
     public function sessions(): Collection
     {
-        if (! Profiles::sessionsAvailable()) {
+        if (! Accounts::sessionsAvailable()) {
             return collect();
         }
 
@@ -292,7 +292,7 @@ class Security extends Component
 
     public function revokeSession(string $sessionId): void
     {
-        abort_unless(Profiles::sessionsAvailable(), 403);
+        abort_unless(Accounts::sessionsAvailable(), 403);
 
         if ($sessionId === SessionFacade::getId()) {
             return;
@@ -306,7 +306,7 @@ class Security extends Component
         event(new SessionRevoked($this->user(), ['session_id' => $sessionId]));
 
         $this->resetForms();
-        $this->status['sessions'] = __('profiles::ui.security.sessions.signed_out');
+        $this->status['sessions'] = __('accounts::ui.security.sessions.signed_out');
     }
 
     protected function deleteOtherSessionRecords(): void
@@ -329,20 +329,20 @@ class Security extends Component
 
     public function deleteAccount()
     {
-        abort_unless(Profiles::feature('delete_account'), 403);
+        abort_unless(Accounts::feature('delete_account'), 403);
 
         $user = $this->user();
-        $phrase = __('profiles::ui.security.delete.phrase');
+        $phrase = __('accounts::ui.security.delete.phrase');
 
         if (trim($this->confirmPhrase) !== $phrase) {
-            $this->addError('confirmPhrase', __('profiles::ui.security.delete.phrase_mismatch'));
+            $this->addError('confirmPhrase', __('accounts::ui.security.delete.phrase_mismatch'));
 
             return;
         }
 
         if (filled($user->password)) {
             $this->validate(['deletePassword' => ['required', 'current_password']], [
-                'deletePassword.current_password' => __('profiles::ui.security.password.current_invalid'),
+                'deletePassword.current_password' => __('accounts::ui.security.password.current_invalid'),
             ]);
         }
 
@@ -359,7 +359,7 @@ class Security extends Component
         SessionFacade::invalidate();
         SessionFacade::regenerateToken();
 
-        return redirect(config('devdojo.profiles.delete_account.redirect', '/'));
+        return redirect(config('devdojo.accounts.delete_account.redirect', '/'));
     }
 
     /*
@@ -370,11 +370,11 @@ class Security extends Component
 
     public function render()
     {
-        return view('profiles::livewire.security', [
+        return view('accounts::livewire.security', [
             'user' => $this->user(),
-            'twoFactorAvailable' => Profiles::twoFactorAvailable(),
+            'twoFactorAvailable' => Accounts::twoFactorAvailable(),
             'twoFactorEnabled' => $this->twoFactorEnabled(),
-            'sessionsAvailable' => Profiles::sessionsAvailable(),
+            'sessionsAvailable' => Accounts::sessionsAvailable(),
             'sessions' => $this->sessions(),
             'qrCodeSvg' => $this->open === 'two-factor-setup' ? $this->twoFactorQrCodeSvg() : null,
             'manualKey' => $this->open === 'two-factor-setup' ? $this->twoFactorSecret() : null,

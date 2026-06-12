@@ -1,10 +1,10 @@
 <?php
 
-use Devdojo\Profiles\Events\EmailChanged;
-use Devdojo\Profiles\Events\ProfileUpdated;
-use Devdojo\Profiles\Livewire\ProfileDetails;
-use Devdojo\Profiles\Models\PendingEmailChange;
-use Devdojo\Profiles\Notifications\EmailChangeVerification;
+use Devdojo\Accounts\Events\EmailChanged;
+use Devdojo\Accounts\Events\ProfileUpdated;
+use Devdojo\Accounts\Livewire\ProfileDetails;
+use Devdojo\Accounts\Models\PendingEmailChange;
+use Devdojo\Accounts\Notifications\EmailChangeVerification;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
@@ -209,7 +209,7 @@ it('cancels a pending email change', function () {
 });
 
 it('updates the username when the feature is enabled', function () {
-    config(['devdojo.profiles.features.username' => true]);
+    config(['devdojo.accounts.features.username' => true]);
     $user = loginAsUser();
 
     Livewire::test(ProfileDetails::class)
@@ -222,7 +222,7 @@ it('updates the username when the feature is enabled', function () {
 });
 
 it('rejects a taken username', function () {
-    config(['devdojo.profiles.features.username' => true]);
+    config(['devdojo.accounts.features.username' => true]);
     createUser(['email' => 'other@example.com', 'username' => 'ironman']);
     loginAsUser();
 

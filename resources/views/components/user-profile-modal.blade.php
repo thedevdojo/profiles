@@ -2,21 +2,21 @@
     A modal mount of the account area. Include once on a page (e.g. in your
     layout), then open it from anywhere:
 
-        <button x-data @click="$dispatch('profiles-open-modal')">Account</button>
+        <button x-data @click="$dispatch('accounts-open-modal')">Account</button>
 
-    The <x-profiles::user-button mode="modal" /> dropdown opens it
+    The <x-accounts::user-button mode="modal" /> dropdown opens it
     automatically from its "Manage account" item.
 --}}
 <div
     x-data="{ open: false }"
-    x-on:profiles-open-modal.window="open = true"
+    x-on:accounts-open-modal.window="open = true"
     x-on:keydown.escape.window="open = false"
     x-cloak
     x-show="open"
     class="pf-modal fixed inset-0 z-[60] overflow-y-auto"
     role="dialog"
     aria-modal="true"
-    aria-label="{{ __('profiles::ui.nav.title') }}"
+    aria-label="{{ __('accounts::ui.nav.title') }}"
 >
     <div
         x-show="open"
@@ -53,7 +53,7 @@
                 </svg>
             </button>
 
-            <livewire:profiles.user-profile />
+            <livewire:accounts.user-profile />
         </div>
     </div>
 </div>
