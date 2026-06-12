@@ -1,0 +1,39 @@
+{
+    "name": "devdojo/profiles",
+    "description": "User profiles (dynamic key/value profile fields, social links, privacy) for Laravel applications.",
+    "keywords": ["devdojo", "profiles", "laravel"],
+    "homepage": "https://github.com/devdojo/profiles",
+    "license": "MIT",
+    "type": "library",
+    "version": "0.0.1",
+    "authors": [
+        {
+            "name": "Tony Lea",
+            "email": "tony@devdojo.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2|^8.3|^8.4",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/database": "^10.0|^11.0|^12.0|^13.0"
+    },
+    "suggest": {
+        "filament/filament": "Required for the HasDynamicFields trait (renders profile fields as Filament form components)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Devdojo\\Profiles\\": "src"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Devdojo\\Profiles\\ProfilesServiceProvider"
+            ]
+        }
+    }
+}
