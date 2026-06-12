@@ -1,8 +1,14 @@
 <?php
 
+use Devdojo\Profiles\Livewire\BillingTab;
+use Devdojo\Profiles\Livewire\ProfileDetails;
+use Devdojo\Profiles\Livewire\Security;
+use Devdojo\Profiles\Livewire\UserButton;
 use Devdojo\Profiles\Livewire\UserProfile;
+use Devdojo\Profiles\Livewire\UserProfilePage;
 use Devdojo\Profiles\Profiles;
 use Livewire\Livewire;
+use Livewire\Mechanisms\ComponentRegistry;
 
 it('renders the account page for authenticated users', function () {
     loginAsUser();
@@ -116,4 +122,22 @@ it('hides runtime pages when the visibility gate fails', function () {
         ->assertSet('tab', 'profile');
 
     Profiles::flushPages();
+});
+
+it('resolves every component alias in both directions', function () {
+    $registry = app(ComponentRegistry::class);
+
+    $aliases = [
+        'profiles.user-profile' => UserProfile::class,
+        'profiles.user-profile-page' => UserProfilePage::class,
+        'profiles.profile-details' => ProfileDetails::class,
+        'profiles.security' => Security::class,
+        'profiles.billing' => BillingTab::class,
+        'profiles.user-button' => UserButton::class,
+    ];
+
+    foreach ($aliases as $alias => $class) {
+        expect($registry->getClass($alias))->toBe($class);
+        expect($registry->getName($class))->toBe($alias);
+    }
 });

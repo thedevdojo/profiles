@@ -7,6 +7,7 @@ use Devdojo\Profiles\Livewire\ProfileDetails;
 use Devdojo\Profiles\Livewire\Security;
 use Devdojo\Profiles\Livewire\UserButton;
 use Devdojo\Profiles\Livewire\UserProfile;
+use Devdojo\Profiles\Livewire\UserProfilePage;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
@@ -70,6 +71,10 @@ class ProfilesServiceProvider extends ServiceProvider
     protected function registerLivewireComponents(): void
     {
         Livewire::component('profiles.user-profile', UserProfile::class);
+        // The full-page variant is mounted by class from the package route;
+        // without a registered alias Livewire cannot resolve the component
+        // name in the page snapshot on subsequent update requests.
+        Livewire::component('profiles.user-profile-page', UserProfilePage::class);
         Livewire::component('profiles.profile-details', ProfileDetails::class);
         Livewire::component('profiles.security', Security::class);
         Livewire::component('profiles.billing', BillingTab::class);
