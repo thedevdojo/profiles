@@ -1,0 +1,63 @@
+{
+    "name": "devdojo/profiles",
+    "description": "Drop-in user profile management for the TALL stack. A complete, Clerk-style account area — profile details, avatar, email changes, connected accounts, password, two-factor, sessions, and billing — as embeddable Livewire components.",
+    "keywords": ["devdojo", "profiles", "user-profile", "account", "laravel", "livewire", "tall-stack"],
+    "homepage": "https://github.com/thedevdojo/profiles",
+    "license": "MIT",
+    "type": "library",
+    "version": "0.0.1",
+    "authors": [
+        {
+            "name": "Tony Lea",
+            "email": "tony@devdojo.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2|^8.3|^8.4",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/database": "^10.0|^11.0|^12.0|^13.0",
+        "livewire/livewire": "^3.0|^4.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.15",
+        "orchestra/testbench": "^9.0|^10.0",
+        "pestphp/pest": "^3.7",
+        "pestphp/pest-plugin-laravel": "^3.1",
+        "pestphp/pest-plugin-livewire": "^3.0"
+    },
+    "suggest": {
+        "devdojo/auth": "Unlocks connected (social) accounts and two-factor authentication in the Security tab.",
+        "devdojo/billing": "Unlocks the Billing tab (current plan, invoices, customer portal).",
+        "filament/filament": "Required for the HasDynamicFields trait (renders profile fields as Filament form components)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Devdojo\\Profiles\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Devdojo\\Profiles\\Tests\\": "tests"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "lint": "vendor/bin/pint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Devdojo\\Profiles\\ProfilesServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
