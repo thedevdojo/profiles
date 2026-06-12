@@ -1,7 +1,7 @@
 <?php
 
-use Devdojo\Profiles\Tests\Fixtures\User;
-use Devdojo\Profiles\Tests\TestCase;
+use Devdojo\Accounts\Tests\Fixtures\User;
+use Devdojo\Accounts\Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 pest()->extend(TestCase::class)

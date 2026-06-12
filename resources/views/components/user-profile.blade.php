@@ -2,4 +2,4 @@
     'tab' => null,
 ])
 
-<livewire:profiles.user-profile :tab="$tab" />
+<livewire:accounts.user-profile :tab="$tab" />

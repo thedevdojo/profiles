@@ -1,9 +1,9 @@
 <?php
 
-namespace Devdojo\Profiles\Http\Controllers;
+namespace Devdojo\Accounts\Http\Controllers;
 
 use Devdojo\Auth\Models\SocialProviderUser;
-use Devdojo\Profiles\Profiles;
+use Devdojo\Accounts\Accounts;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Laravel\Socialite\Facades\Socialite;
@@ -30,12 +30,12 @@ class ConnectedAccountController
 
         $this->configureProvider($provider);
 
-        $destination = Profiles::url() ?? '/';
+        $destination = Accounts::url() ?? '/';
 
         try {
             $socialiteUser = Socialite::driver($provider)->user();
         } catch (\Exception $e) {
-            return redirect($destination)->with('profiles.error', __('We could not connect your :provider account. Please try again.', ['provider' => str($provider)->headline()]));
+            return redirect($destination)->with('accounts.error', __('We could not connect your :provider account. Please try again.', ['provider' => str($provider)->headline()]));
         }
 
         $user = $request->user();
@@ -47,7 +47,7 @@ class ConnectedAccountController
             ->first();
 
         if ($existing && (string) $existing->user_id !== (string) $user->getKey()) {
-            return redirect($destination)->with('profiles.error', __('That :provider account is already connected to a different user.', ['provider' => str($provider)->headline()]));
+            return redirect($destination)->with('accounts.error', __('That :provider account is already connected to a different user.', ['provider' => str($provider)->headline()]));
         }
 
         $user->addOrUpdateSocialProviderUser($provider, [
@@ -64,16 +64,16 @@ class ConnectedAccountController
                 : null,
         ]);
 
-        return redirect($destination)->with('profiles.success', __(':provider has been connected to your account.', ['provider' => str($provider)->headline()]));
+        return redirect($destination)->with('accounts.success', __(':provider has been connected to your account.', ['provider' => str($provider)->headline()]));
     }
 
     protected function providerIsActive(string $provider): bool
     {
-        if (! Profiles::connectedAccountsAvailable()) {
+        if (! Accounts::connectedAccountsAvailable()) {
             return false;
         }
 
-        return collect(Profiles::socialProviders())->contains(fn ($p) => $p->slug === $provider);
+        return collect(Accounts::socialProviders())->contains(fn ($p) => $p->slug === $provider);
     }
 
     /**
@@ -87,6 +87,6 @@ class ConnectedAccountController
         config(["services.{$provider}" => array_filter([
             'client_id' => $config['client_id'] ?? null,
             'client_secret' => $config['client_secret'] ?? null,
-        ]) + ['redirect' => route('profiles.connect.callback', ['provider' => $provider])]]);
+        ]) + ['redirect' => route('accounts.connect.callback', ['provider' => $provider])]]);
     }
 }

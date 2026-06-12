@@ -1,12 +1,12 @@
 <?php
 
-use Devdojo\Profiles\Livewire\BillingTab;
-use Devdojo\Profiles\Livewire\ProfileDetails;
-use Devdojo\Profiles\Livewire\Security;
-use Devdojo\Profiles\Livewire\UserButton;
-use Devdojo\Profiles\Livewire\UserProfile;
-use Devdojo\Profiles\Livewire\UserProfilePage;
-use Devdojo\Profiles\Profiles;
+use Devdojo\Accounts\Livewire\BillingTab;
+use Devdojo\Accounts\Livewire\ProfileDetails;
+use Devdojo\Accounts\Livewire\Security;
+use Devdojo\Accounts\Livewire\UserButton;
+use Devdojo\Accounts\Livewire\UserProfile;
+use Devdojo\Accounts\Livewire\UserProfilePage;
+use Devdojo\Accounts\Accounts;
 use Livewire\Livewire;
 use Livewire\Mechanisms\ComponentRegistry;
 
@@ -59,7 +59,7 @@ it('hides the billing tab when the billing package is missing', function () {
 it('registers custom pages from config', function () {
     view()->addNamespace('test-fixtures', __DIR__.'/../Fixtures/views');
 
-    config(['devdojo.profiles.custom_pages' => [
+    config(['devdojo.accounts.custom_pages' => [
         ['slug' => 'api-keys', 'label' => 'API Keys', 'view' => 'test-fixtures::custom-page'],
     ]]);
 
@@ -73,7 +73,7 @@ it('registers custom pages from config', function () {
 });
 
 it('hides feature sections via config', function () {
-    config(['devdojo.profiles.features.delete_account' => false]);
+    config(['devdojo.accounts.features.delete_account' => false]);
 
     loginAsUser();
 
@@ -85,8 +85,8 @@ it('hides feature sections via config', function () {
 it('registers runtime pages with per-user visibility', function () {
     view()->addNamespace('test-fixtures', __DIR__.'/../Fixtures/views');
 
-    Profiles::flushPages();
-    Profiles::registerPage([
+    Accounts::flushPages();
+    Accounts::registerPage([
         'slug' => 'admin-tools',
         'label' => 'Admin Tools',
         'view' => 'test-fixtures::custom-page',
@@ -100,14 +100,14 @@ it('registers runtime pages with per-user visibility', function () {
         ->call('switchTab', 'admin-tools')
         ->assertSet('tab', 'admin-tools');
 
-    Profiles::flushPages();
+    Accounts::flushPages();
 });
 
 it('hides runtime pages when the visibility gate fails', function () {
     view()->addNamespace('test-fixtures', __DIR__.'/../Fixtures/views');
 
-    Profiles::flushPages();
-    Profiles::registerPage([
+    Accounts::flushPages();
+    Accounts::registerPage([
         'slug' => 'admin-tools',
         'label' => 'Admin Tools',
         'view' => 'test-fixtures::custom-page',
@@ -121,19 +121,19 @@ it('hides runtime pages when the visibility gate fails', function () {
         ->call('switchTab', 'admin-tools')
         ->assertSet('tab', 'profile');
 
-    Profiles::flushPages();
+    Accounts::flushPages();
 });
 
 it('resolves every component alias in both directions', function () {
     $registry = app(ComponentRegistry::class);
 
     $aliases = [
-        'profiles.user-profile' => UserProfile::class,
-        'profiles.user-profile-page' => UserProfilePage::class,
-        'profiles.profile-details' => ProfileDetails::class,
-        'profiles.security' => Security::class,
-        'profiles.billing' => BillingTab::class,
-        'profiles.user-button' => UserButton::class,
+        'accounts.user-profile' => UserProfile::class,
+        'accounts.user-profile-page' => UserProfilePage::class,
+        'accounts.profile-details' => ProfileDetails::class,
+        'accounts.security' => Security::class,
+        'accounts.billing' => BillingTab::class,
+        'accounts.user-button' => UserButton::class,
     ];
 
     foreach ($aliases as $alias => $class) {

@@ -1,6 +1,6 @@
 <?php
 
-namespace Devdojo\Profiles\Models;
+namespace Devdojo\Accounts\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Hash;
@@ -43,7 +43,7 @@ class PendingEmailChange extends Model
             [
                 'email' => $email,
                 'code' => Hash::make($code),
-                'expires_at' => now()->addMinutes((int) config('devdojo.profiles.email_change.code_expires_in', 10)),
+                'expires_at' => now()->addMinutes((int) config('devdojo.accounts.email_change.code_expires_in', 10)),
             ],
         );
 

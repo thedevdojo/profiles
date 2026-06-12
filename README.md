@@ -1,11 +1,11 @@
-# DevDojo Profiles
+# DevDojo Accounts
 
 **Drop-in user profile management for the TALL stack.** A complete, beautifully designed account area — profile details, avatar uploads, verified email changes, connected accounts, password management, two-factor authentication, active devices, and billing — that you can add to any Laravel + Livewire application in minutes.
 
 Think Clerk's `<UserProfile />`, rebuilt natively for Tailwind, Alpine, Laravel, and Livewire.
 
 ```blade
-<x-profiles::user-profile />
+<x-accounts::user-profile />
 ```
 
 That one line gives your users a full account management UI.
@@ -42,13 +42,13 @@ Every section degrades gracefully: features that depend on companion packages hi
 ## Installation
 
 ```bash
-composer require devdojo/profiles
+composer require devdojo/accounts
 ```
 
 Add the trait to your `User` model:
 
 ```php
-use Devdojo\Profiles\Traits\HasProfile;
+use Devdojo\Accounts\Traits\HasProfile;
 
 class User extends Authenticatable
 {
@@ -67,7 +67,7 @@ Tell Tailwind about the package views so its classes get compiled.
 **Tailwind v4** — add to your CSS entry:
 
 ```css
-@source "../../vendor/devdojo/profiles/resources/views/**/*.blade.php";
+@source "../../vendor/devdojo/accounts/resources/views/**/*.blade.php";
 ```
 
 **Tailwind v3** — add to `tailwind.config.js`:
@@ -75,7 +75,7 @@ Tell Tailwind about the package views so its classes get compiled.
 ```js
 content: [
     // ...
-    './vendor/devdojo/profiles/resources/views/**/*.blade.php',
+    './vendor/devdojo/accounts/resources/views/**/*.blade.php',
 ],
 ```
 
@@ -87,7 +87,7 @@ php artisan storage:link
 
 That's it. Visit **`/user/profile`** — the full account area is already there.
 
-> **The fastest path to a complete auth + account experience:** install [devdojo/auth](https://github.com/thedevdojo/auth) for registration/login/social/2FA, then add devdojo/profiles. Users can sign up, sign in, and manage everything about their account — without you writing a single screen.
+> **The fastest path to a complete auth + account experience:** install [devdojo/auth](https://github.com/thedevdojo/auth) for registration/login/social/2FA, then add devdojo/accounts. Users can sign up, sign in, and manage everything about their account — without you writing a single screen.
 
 ---
 
@@ -106,7 +106,7 @@ The package registers `/user/profile` with deep-linkable tabs:
 Change the path, middleware, or wrap it in your own layout:
 
 ```php
-// config/devdojo/profiles.php (after vendor:publish)
+// config/devdojo/accounts.php (after vendor:publish)
 'routes' => [
     'enabled' => true,
     'path' => 'account',            // now lives at /account
@@ -120,10 +120,10 @@ Change the path, middleware, or wrap it in your own layout:
 Drop the component into any existing page:
 
 ```blade
-<x-profiles::user-profile />
+<x-accounts::user-profile />
 
 {{-- or open on a specific tab --}}
-<x-profiles::user-profile tab="security" />
+<x-accounts::user-profile tab="security" />
 ```
 
 ### 3. As a modal
@@ -131,9 +131,9 @@ Drop the component into any existing page:
 Include the modal once (e.g. in your layout), then open it from anywhere:
 
 ```blade
-<x-profiles::user-profile-modal />
+<x-accounts::user-profile-modal />
 
-<button x-data @click="$dispatch('profiles-open-modal')">
+<button x-data @click="$dispatch('accounts-open-modal')">
     Account settings
 </button>
 ```
@@ -143,13 +143,13 @@ Include the modal once (e.g. in your layout), then open it from anywhere:
 The classic avatar dropdown — identity header, "Manage account", custom items, sign out:
 
 ```blade
-<x-profiles::user-button />
+<x-accounts::user-button />
 
 {{-- show the user's name next to the avatar --}}
-<x-profiles::user-button :show-name="true" />
+<x-accounts::user-button :show-name="true" />
 
 {{-- open the account area in the modal instead of navigating --}}
-<x-profiles::user-button mode="modal" />
+<x-accounts::user-button mode="modal" />
 ```
 
 Add your own menu items from config:
@@ -182,10 +182,10 @@ $user->removeProfileAvatar();
 
 ## Configuration
 
-Publish the config to `config/devdojo/profiles.php`:
+Publish the config to `config/devdojo/accounts.php`:
 
 ```bash
-php artisan vendor:publish --tag=profiles:config
+php artisan vendor:publish --tag=accounts:config
 ```
 
 ```php
@@ -254,9 +254,9 @@ Custom pages are deep-linkable, appear in the mobile nav, and work in the modal 
 For per-user visibility (or when you prefer code over config), register pages at runtime from a service provider — the `when` closure is evaluated on every render:
 
 ```php
-use Devdojo\Profiles\Profiles;
+use Devdojo\Accounts\Accounts;
 
-Profiles::registerPage([
+Accounts::registerPage([
     'slug' => 'import',
     'label' => 'Import',
     'icon' => '<svg …>',
@@ -308,17 +308,17 @@ Every meaningful action fires an event with the `$user` (and a `$payload` array 
 
 | Event | Fired when |
 |---|---|
-| `Devdojo\Profiles\Events\ProfileUpdated` | Name/username/profile saved |
-| `Devdojo\Profiles\Events\AvatarUpdated` | New avatar stored |
-| `Devdojo\Profiles\Events\AvatarRemoved` | Avatar removed |
-| `Devdojo\Profiles\Events\EmailChangeRequested` | Verification code sent (`payload: email`) |
-| `Devdojo\Profiles\Events\EmailChanged` | Email swapped (`payload: previous`) |
-| `Devdojo\Profiles\Events\PasswordUpdated` | Password set/updated |
-| `Devdojo\Profiles\Events\TwoFactorEnabled` | TOTP confirmed |
-| `Devdojo\Profiles\Events\RecoveryCodesRegenerated` | Backup codes regenerated |
-| `Devdojo\Profiles\Events\SessionRevoked` | A device signed out (`payload: session_id`) |
-| `Devdojo\Profiles\Events\ConnectedAccountDisconnected` | Provider unlinked (`payload: provider`) |
-| `Devdojo\Profiles\Events\AccountDeleted` | Fired *before* the user row is deleted |
+| `Devdojo\Accounts\Events\ProfileUpdated` | Name/username/profile saved |
+| `Devdojo\Accounts\Events\AvatarUpdated` | New avatar stored |
+| `Devdojo\Accounts\Events\AvatarRemoved` | Avatar removed |
+| `Devdojo\Accounts\Events\EmailChangeRequested` | Verification code sent (`payload: email`) |
+| `Devdojo\Accounts\Events\EmailChanged` | Email swapped (`payload: previous`) |
+| `Devdojo\Accounts\Events\PasswordUpdated` | Password set/updated |
+| `Devdojo\Accounts\Events\TwoFactorEnabled` | TOTP confirmed |
+| `Devdojo\Accounts\Events\RecoveryCodesRegenerated` | Backup codes regenerated |
+| `Devdojo\Accounts\Events\SessionRevoked` | A device signed out (`payload: session_id`) |
+| `Devdojo\Accounts\Events\ConnectedAccountDisconnected` | Provider unlinked (`payload: provider`) |
+| `Devdojo\Accounts\Events\AccountDeleted` | Fired *before* the user row is deleted |
 
 ```php
 Event::listen(AccountDeleted::class, function ($event) {
@@ -335,21 +335,21 @@ Event::listen(AccountDeleted::class, function ($event) {
 Every string lives in a translation file. Publish and edit:
 
 ```bash
-php artisan vendor:publish --tag=profiles:lang
+php artisan vendor:publish --tag=accounts:lang
 ```
 
 ```
-lang/vendor/profiles/en/ui.php
+lang/vendor/accounts/en/ui.php
 ```
 
-Add other locales by creating `lang/vendor/profiles/{locale}/ui.php`.
+Add other locales by creating `lang/vendor/accounts/{locale}/ui.php`.
 
 ### Views
 
 All Blade views (including every UI element component) can be published and customized:
 
 ```bash
-php artisan vendor:publish --tag=profiles:views
+php artisan vendor:publish --tag=accounts:views
 ```
 
 ### Theming hooks

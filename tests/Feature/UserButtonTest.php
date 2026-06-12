@@ -1,6 +1,6 @@
 <?php
 
-use Devdojo\Profiles\Livewire\UserButton;
+use Devdojo\Accounts\Livewire\UserButton;
 use Livewire\Livewire;
 
 it('renders the user identity', function () {
@@ -14,7 +14,7 @@ it('renders the user identity', function () {
 });
 
 it('renders custom menu items from config', function () {
-    config(['devdojo.profiles.user_button.menu' => [
+    config(['devdojo.accounts.user_button.menu' => [
         ['label' => 'Dashboard', 'url' => '/dashboard'],
     ]]);
 

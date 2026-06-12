@@ -1,8 +1,8 @@
 <?php
 
-namespace Devdojo\Profiles\Livewire;
+namespace Devdojo\Accounts\Livewire;
 
-use Devdojo\Profiles\Profiles;
+use Devdojo\Accounts\Accounts;
 use Illuminate\Support\Facades\Route;
 use Livewire\Component;
 
@@ -37,8 +37,8 @@ class BillingTab extends Component
             }
         }
 
-        return view('profiles::livewire.billing', [
-            'available' => Profiles::billingTabAvailable(),
+        return view('accounts::livewire.billing', [
+            'available' => Accounts::billingTabAvailable(),
             'isSubscriber' => $isSubscriber,
             'plan' => $plan,
             'subscription' => $subscription,

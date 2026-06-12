@@ -1,8 +1,8 @@
 {
-    "name": "devdojo/profiles",
-    "description": "Drop-in user profile management for the TALL stack. A complete, Clerk-style account area — profile details, avatar, email changes, connected accounts, password, two-factor, sessions, and billing — as embeddable Livewire components.",
-    "keywords": ["devdojo", "profiles", "user-profile", "account", "laravel", "livewire", "tall-stack"],
-    "homepage": "https://github.com/thedevdojo/profiles",
+    "name": "devdojo/accounts",
+    "description": "Drop-in account management for the TALL stack. A complete, Clerk-style account area — profile details, avatar, email changes, connected accounts, password, two-factor, sessions, and billing — as embeddable Livewire components.",
+    "keywords": ["devdojo", "accounts", "user-profile", "account", "laravel", "livewire", "tall-stack"],
+    "homepage": "https://github.com/thedevdojo/accounts",
     "license": "MIT",
     "type": "library",
     "version": "0.0.1",
@@ -33,12 +33,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Devdojo\\Profiles\\": "src"
+            "Devdojo\\Accounts\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Devdojo\\Profiles\\Tests\\": "tests"
+            "Devdojo\\Accounts\\Tests\\": "tests"
         }
     },
     "scripts": {
@@ -54,7 +54,7 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Devdojo\\Profiles\\ProfilesServiceProvider"
+                "Devdojo\\Accounts\\AccountsServiceProvider"
             ]
         }
     },

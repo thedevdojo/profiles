@@ -9,7 +9,7 @@
         @keydown.escape.window="open = false"
         :aria-expanded="open"
         aria-haspopup="true"
-        aria-label="{{ $label ?? __('profiles::ui.common.open_menu') }}"
+        aria-label="{{ $label ?? __('accounts::ui.common.open_menu') }}"
         class="flex size-7 items-center justify-center rounded-md text-zinc-400 transition hover:bg-zinc-950/[0.04] hover:text-zinc-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:hover:bg-white/5 dark:hover:text-zinc-200"
     >
         <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

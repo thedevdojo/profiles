@@ -1,6 +1,6 @@
 <?php
 
-namespace Devdojo\Profiles\Traits;
+namespace Devdojo\Accounts\Traits;
 
 use Illuminate\Support\Str;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Devdojo\Profiles\Support;
+namespace Devdojo\Accounts\Support;
 
 /**
  * A tiny, dependency-free user-agent parser. It only needs to answer the
@@ -29,7 +29,7 @@ class Device
     public function label(): string
     {
         if ($this->browser === 'Unknown' && $this->platform === 'Unknown') {
-            return __('profiles::ui.security.sessions.unknown_device');
+            return __('accounts::ui.security.sessions.unknown_device');
         }
 
         return trim("{$this->browser} · {$this->platform}", ' ·');

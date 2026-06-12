@@ -1,14 +1,14 @@
 <?php
 
-namespace Devdojo\Profiles\Livewire;
+namespace Devdojo\Accounts\Livewire;
 
-use Devdojo\Profiles\Events\ConnectedAccountDisconnected;
-use Devdojo\Profiles\Events\EmailChanged;
-use Devdojo\Profiles\Events\EmailChangeRequested;
-use Devdojo\Profiles\Events\ProfileUpdated;
-use Devdojo\Profiles\Models\PendingEmailChange;
-use Devdojo\Profiles\Notifications\EmailChangeVerification;
-use Devdojo\Profiles\Profiles;
+use Devdojo\Accounts\Events\ConnectedAccountDisconnected;
+use Devdojo\Accounts\Events\EmailChanged;
+use Devdojo\Accounts\Events\EmailChangeRequested;
+use Devdojo\Accounts\Events\ProfileUpdated;
+use Devdojo\Accounts\Models\PendingEmailChange;
+use Devdojo\Accounts\Notifications\EmailChangeVerification;
+use Devdojo\Accounts\Accounts;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
@@ -86,15 +86,15 @@ class ProfileDetails extends Component
     {
         $rules = [];
 
-        if (Profiles::feature('name')) {
+        if (Accounts::feature('name')) {
             $rules['name'] = ['required', 'string', 'max:255'];
         }
 
-        if (Profiles::feature('avatar')) {
+        if (Accounts::feature('avatar')) {
             $rules['avatar'] = [
                 'nullable',
                 'image',
-                'max:'.(int) config('devdojo.profiles.avatar.max_kilobytes', 10240),
+                'max:'.(int) config('devdojo.accounts.avatar.max_kilobytes', 10240),
             ];
         }
 
@@ -102,19 +102,19 @@ class ProfileDetails extends Component
 
         $user = $this->user();
 
-        if (Profiles::feature('name')) {
+        if (Accounts::feature('name')) {
             $user->name = $this->name;
             $user->save();
         }
 
-        if (Profiles::feature('avatar') && $this->avatar) {
+        if (Accounts::feature('avatar') && $this->avatar) {
             $user->updateProfileAvatar($this->avatar);
         }
 
         event(new ProfileUpdated($user->fresh()));
 
         $this->resetForms();
-        $this->status['profile'] = __('profiles::ui.profile.updated');
+        $this->status['profile'] = __('accounts::ui.profile.updated');
     }
 
     public function removeAvatar(): void
@@ -122,7 +122,7 @@ class ProfileDetails extends Component
         $this->user()->removeProfileAvatar();
 
         $this->reset('avatar');
-        $this->status['profile'] = __('profiles::ui.profile.updated');
+        $this->status['profile'] = __('accounts::ui.profile.updated');
     }
 
     /*
@@ -153,12 +153,12 @@ class ProfileDetails extends Component
         event(new ProfileUpdated($user->fresh()));
 
         $this->resetForms();
-        $this->status['username'] = __('profiles::ui.profile.username.updated');
+        $this->status['username'] = __('accounts::ui.profile.username.updated');
     }
 
     public function usernameEnabled(): bool
     {
-        return Profiles::feature('username')
+        return Accounts::feature('username')
             && Schema::hasColumn($this->user()->getTable(), 'username');
     }
 
@@ -170,7 +170,7 @@ class ProfileDetails extends Component
 
     public function requestEmailChange(): void
     {
-        abort_unless(Profiles::feature('email'), 403);
+        abort_unless(Accounts::feature('email'), 403);
 
         $user = $this->user();
 
@@ -202,14 +202,14 @@ class ProfileDetails extends Component
 
         if (! $pending || $pending->hasExpired() || $pending->attempts >= 5) {
             $pending?->delete();
-            $this->addError('code', __('profiles::ui.profile.email.invalid_code'));
+            $this->addError('code', __('accounts::ui.profile.email.invalid_code'));
 
             return;
         }
 
         if (! $pending->codeMatches($this->code)) {
             $pending->increment('attempts');
-            $this->addError('code', __('profiles::ui.profile.email.invalid_code'));
+            $this->addError('code', __('accounts::ui.profile.email.invalid_code'));
 
             return;
         }
@@ -228,7 +228,7 @@ class ProfileDetails extends Component
 
         $email = $user->email;
         $this->resetForms();
-        $this->status['email'] = __('profiles::ui.profile.email.changed', ['email' => $email]);
+        $this->status['email'] = __('accounts::ui.profile.email.changed', ['email' => $email]);
     }
 
     public function resendEmailCode(): void
@@ -244,7 +244,7 @@ class ProfileDetails extends Component
         Notification::route('mail', $pending->email)
             ->notify(new EmailChangeVerification($code));
 
-        $this->status['email-verify'] = __('profiles::ui.profile.email.code_sent', ['email' => $pending->email]);
+        $this->status['email-verify'] = __('accounts::ui.profile.email.code_sent', ['email' => $pending->email]);
     }
 
     public function cancelEmailChange(): void
@@ -261,7 +261,7 @@ class ProfileDetails extends Component
             return 0;
         }
 
-        $throttle = (int) config('devdojo.profiles.email_change.resend_throttle_seconds', 60);
+        $throttle = (int) config('devdojo.accounts.email_change.resend_throttle_seconds', 60);
 
         return max(0, $throttle - (int) $pending->updated_at->diffInSeconds(now()));
     }
@@ -274,7 +274,7 @@ class ProfileDetails extends Component
 
     public function disconnect(string $provider): void
     {
-        abort_unless(Profiles::connectedAccountsAvailable(), 403);
+        abort_unless(Accounts::connectedAccountsAvailable(), 403);
 
         $user = $this->user();
         $account = $user->socialProviders()->where('provider_slug', $provider)->first();
@@ -285,7 +285,7 @@ class ProfileDetails extends Component
 
         // Never let a user remove their only way of signing in.
         if (blank($user->password) && $user->socialProviders()->count() <= 1) {
-            $this->addError('connected', __('profiles::ui.profile.connected.last_method'));
+            $this->addError('connected', __('accounts::ui.profile.connected.last_method'));
             $this->open = null;
 
             return;
@@ -296,7 +296,7 @@ class ProfileDetails extends Component
         event(new ConnectedAccountDisconnected($user, ['provider' => $provider]));
 
         $this->resetForms();
-        $this->status['connected'] = __('profiles::ui.profile.connected.removed', [
+        $this->status['connected'] = __('accounts::ui.profile.connected.removed', [
             'provider' => str($provider)->headline()->toString(),
         ]);
     }
@@ -313,9 +313,9 @@ class ProfileDetails extends Component
         $connected = collect();
         $available = collect();
 
-        if (Profiles::connectedAccountsAvailable()) {
+        if (Accounts::connectedAccountsAvailable()) {
             $linkedSlugs = $user->socialProviders()->pluck('provider_slug');
-            $providers = collect(Profiles::socialProviders());
+            $providers = collect(Accounts::socialProviders());
 
             $connected = $user->socialProviders()->get()->map(function ($account) use ($providers) {
                 $account->provider = $providers->firstWhere('slug', $account->provider_slug);
@@ -326,13 +326,13 @@ class ProfileDetails extends Component
             $available = $providers->reject(fn ($p) => $linkedSlugs->contains($p->slug))->values();
         }
 
-        return view('profiles::livewire.profile-details', [
+        return view('accounts::livewire.profile-details', [
             'user' => $user,
             'pending' => $user->pendingEmailChange,
             'connectedAccounts' => $connected,
             'availableProviders' => $available,
             'usernameEnabled' => $this->usernameEnabled(),
-            'connectedEnabled' => Profiles::connectedAccountsAvailable(),
+            'connectedEnabled' => Accounts::connectedAccountsAvailable(),
         ]);
     }
 }

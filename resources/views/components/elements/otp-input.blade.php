@@ -49,7 +49,7 @@
             this.$refs.digit0.focus();
         },
     }"
-    x-on:profiles-otp-clear.window="clear()"
+    x-on:accounts-otp-clear.window="clear()"
     {{ $attributes->class(['pf-otp']) }}
 >
     <div class="flex items-center gap-1.5" @paste="handlePaste($event)">

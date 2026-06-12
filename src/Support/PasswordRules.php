@@ -1,6 +1,6 @@
 <?php
 
-namespace Devdojo\Profiles\Support;
+namespace Devdojo\Accounts\Support;
 
 use Devdojo\Auth\Rules\PasswordStrength;
 use Illuminate\Validation\Rules\Password;

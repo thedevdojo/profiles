@@ -1,6 +1,6 @@
 <?php
 
-namespace Devdojo\Profiles\Support;
+namespace Devdojo\Accounts\Support;
 
 /**
  * Generates a crisp SVG initials avatar as a data URI — deterministic per

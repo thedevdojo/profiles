@@ -1,16 +1,16 @@
 <?php
 
-namespace Devdojo\Profiles;
+namespace Devdojo\Accounts;
 
 use Devdojo\Auth\AuthServiceProvider;
 use Devdojo\Billing\BillingServiceProvider;
 use Illuminate\Support\Facades\Route;
 use PragmaRX\Google2FA\Google2FA;
 
-class Profiles
+class Accounts
 {
     /**
-     * Custom pages registered at runtime via Profiles::registerPage().
+     * Custom pages registered at runtime via Accounts::registerPage().
      *
      * @var array<int, array>
      */
@@ -21,7 +21,7 @@ class Profiles
      */
     public static function feature(string $key): bool
     {
-        return (bool) config("devdojo.profiles.features.{$key}", true);
+        return (bool) config("devdojo.accounts.features.{$key}", true);
     }
 
     /**
@@ -29,7 +29,7 @@ class Profiles
      * provider). Accepts the same keys as the custom_pages config, plus an
      * optional 'when' closure for per-user visibility:
      *
-     *     Profiles::registerPage([
+     *     Accounts::registerPage([
      *         'slug' => 'api-keys',
      *         'label' => 'API Keys',
      *         'icon' => '<svg …>',
@@ -140,16 +140,16 @@ class Profiles
         $pages = [
             [
                 'slug' => 'profile',
-                'label' => __('profiles::ui.nav.profile'),
+                'label' => __('accounts::ui.nav.profile'),
                 'icon' => static::icon('user'),
-                'component' => 'profiles.profile-details',
+                'component' => 'accounts.profile-details',
                 'view' => null,
             ],
             [
                 'slug' => 'security',
-                'label' => __('profiles::ui.nav.security'),
+                'label' => __('accounts::ui.nav.security'),
                 'icon' => static::icon('shield'),
-                'component' => 'profiles.security',
+                'component' => 'accounts.security',
                 'view' => null,
             ],
         ];
@@ -157,15 +157,15 @@ class Profiles
         if (static::billingTabAvailable()) {
             $pages[] = [
                 'slug' => 'billing',
-                'label' => __('profiles::ui.nav.billing'),
+                'label' => __('accounts::ui.nav.billing'),
                 'icon' => static::icon('credit-card'),
-                'component' => 'profiles.billing',
+                'component' => 'accounts.billing',
                 'view' => null,
             ];
         }
 
         $custom = array_merge(
-            (array) config('devdojo.profiles.custom_pages', []),
+            (array) config('devdojo.accounts.custom_pages', []),
             static::$registeredPages,
         );
 
@@ -205,11 +205,11 @@ class Profiles
      */
     public static function url(?string $tab = null): ?string
     {
-        if (! Route::has('profiles.show')) {
+        if (! Route::has('accounts.show')) {
             return null;
         }
 
-        return route('profiles.show', array_filter(['tab' => $tab]));
+        return route('accounts.show', array_filter(['tab' => $tab]));
     }
 
     /**
