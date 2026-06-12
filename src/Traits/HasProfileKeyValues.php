@@ -25,7 +25,7 @@ trait HasProfileKeyValues
             $keyValue = new ProfileKeyValue;
             $keyValue->key = $key;
             $keyValue->keyvalue_id = $this->id;
-            $keyValue->keyvalue_type = (function_exists('getMorphAlias') ? getMorphAlias(get_class($this)) : null) ?? get_class($this);
+            $keyValue->keyvalue_type = $this->getMorphClass();
             $keyValue->type = $type;
         }
 
