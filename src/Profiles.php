@@ -10,11 +10,44 @@ use PragmaRX\Google2FA\Google2FA;
 class Profiles
 {
     /**
+     * Custom pages registered at runtime via Profiles::registerPage().
+     *
+     * @var array<int, array>
+     */
+    protected static array $registeredPages = [];
+
+    /**
      * Determine whether a feature section is enabled in config.
      */
     public static function feature(string $key): bool
     {
         return (bool) config("devdojo.profiles.features.{$key}", true);
+    }
+
+    /**
+     * Register a custom account page at runtime (e.g. from a service
+     * provider). Accepts the same keys as the custom_pages config, plus an
+     * optional 'when' closure for per-user visibility:
+     *
+     *     Profiles::registerPage([
+     *         'slug' => 'api-keys',
+     *         'label' => 'API Keys',
+     *         'icon' => '<svg …>',
+     *         'view' => 'pages.account.api-keys',   // or 'component' => alias
+     *         'when' => fn () => auth()->user()?->can('manage-api-keys'),
+     *     ]);
+     */
+    public static function registerPage(array $page): void
+    {
+        static::$registeredPages[] = $page;
+    }
+
+    /**
+     * Forget all runtime-registered pages (useful in tests).
+     */
+    public static function flushPages(): void
+    {
+        static::$registeredPages = [];
     }
 
     /**
@@ -131,7 +164,16 @@ class Profiles
             ];
         }
 
-        foreach ((array) config('devdojo.profiles.custom_pages', []) as $page) {
+        $custom = array_merge(
+            (array) config('devdojo.profiles.custom_pages', []),
+            static::$registeredPages,
+        );
+
+        foreach ($custom as $page) {
+            if (isset($page['when']) && is_callable($page['when']) && ! call_user_func($page['when'])) {
+                continue;
+            }
+
             $pages[] = [
                 'slug' => $page['slug'],
                 'label' => $page['label'] ?? str($page['slug'])->headline()->toString(),

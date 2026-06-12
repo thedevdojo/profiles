@@ -1,6 +1,7 @@
 <?php
 
 use Devdojo\Profiles\Livewire\UserProfile;
+use Devdojo\Profiles\Profiles;
 use Livewire\Livewire;
 
 it('renders the account page for authenticated users', function () {
@@ -73,4 +74,46 @@ it('hides feature sections via config', function () {
     $this->get('/user/profile/security')
         ->assertOk()
         ->assertDontSee('Delete account');
+});
+
+it('registers runtime pages with per-user visibility', function () {
+    view()->addNamespace('test-fixtures', __DIR__.'/../Fixtures/views');
+
+    Profiles::flushPages();
+    Profiles::registerPage([
+        'slug' => 'admin-tools',
+        'label' => 'Admin Tools',
+        'view' => 'test-fixtures::custom-page',
+        'when' => fn () => auth()->user()?->email === 'tony@example.com',
+    ]);
+
+    loginAsUser();
+
+    Livewire::test(UserProfile::class)
+        ->assertSee('Admin Tools')
+        ->call('switchTab', 'admin-tools')
+        ->assertSet('tab', 'admin-tools');
+
+    Profiles::flushPages();
+});
+
+it('hides runtime pages when the visibility gate fails', function () {
+    view()->addNamespace('test-fixtures', __DIR__.'/../Fixtures/views');
+
+    Profiles::flushPages();
+    Profiles::registerPage([
+        'slug' => 'admin-tools',
+        'label' => 'Admin Tools',
+        'view' => 'test-fixtures::custom-page',
+        'when' => fn () => false,
+    ]);
+
+    loginAsUser();
+
+    Livewire::test(UserProfile::class)
+        ->assertDontSee('Admin Tools')
+        ->call('switchTab', 'admin-tools')
+        ->assertSet('tab', 'profile');
+
+    Profiles::flushPages();
 });

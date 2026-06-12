@@ -251,6 +251,20 @@ Add your own tabs to the account sidebar:
 
 Custom pages are deep-linkable, appear in the mobile nav, and work in the modal too.
 
+For per-user visibility (or when you prefer code over config), register pages at runtime from a service provider — the `when` closure is evaluated on every render:
+
+```php
+use Devdojo\Profiles\Profiles;
+
+Profiles::registerPage([
+    'slug' => 'import',
+    'label' => 'Import',
+    'icon' => '<svg …>',
+    'view' => 'pages.account.import',
+    'when' => fn () => auth()->user()?->can('import-posts'),
+]);
+```
+
 ---
 
 ## Companion packages
