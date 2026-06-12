@@ -1,5 +1,5 @@
 <div
-    class="pf-card relative w-full overflow-hidden rounded-2xl border border-zinc-950/[0.08] bg-white text-[0.8125rem] text-zinc-950 shadow-[0_8px_30px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-zinc-900 dark:text-white"
+    class="ac-card relative w-full overflow-hidden rounded-2xl border border-zinc-950/[0.08] bg-white text-[0.8125rem] text-zinc-950 shadow-[0_8px_30px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-zinc-900 dark:text-white"
     @if ($standalone)
         x-data
         x-on:accounts-url-changed.window="window.history.replaceState({}, '', $event.detail.url)"
@@ -18,7 +18,7 @@
     <div class="flex flex-col sm:flex-row">
 
         {{-- Sidebar --}}
-        <aside class="pf-sidebar shrink-0 border-b border-zinc-950/[0.06] bg-zinc-50/80 px-4 py-5 dark:border-white/[0.06] dark:bg-white/[0.02] sm:w-56 sm:border-b-0 sm:border-r sm:px-4 sm:py-6">
+        <aside class="ac-sidebar shrink-0 border-b border-zinc-950/[0.06] bg-zinc-50/80 px-4 py-5 dark:border-white/[0.06] dark:bg-white/[0.02] sm:w-56 sm:border-b-0 sm:border-r sm:px-4 sm:py-6">
             <div class="px-2">
                 <h2 class="text-[1.0625rem] font-bold tracking-tight">{{ __('accounts::ui.nav.title') }}</h2>
                 <p class="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{{ __('accounts::ui.nav.subtitle') }}</p>
@@ -65,7 +65,7 @@
                         type="button"
                         wire:click="switchTab('{{ $page['slug'] }}')"
                         @class([
-                            'pf-nav-item flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[0.8125rem] font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-300',
+                            'ac-nav-item flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[0.8125rem] font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-300',
                             'bg-zinc-950/[0.06] text-zinc-950 dark:bg-white/10 dark:text-white' => $tab === $page['slug'],
                             'text-zinc-600 hover:bg-zinc-950/[0.03] hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-white' => $tab !== $page['slug'],
                         ])
@@ -79,7 +79,7 @@
         </aside>
 
         {{-- Content --}}
-        <div class="pf-content min-w-0 flex-1 px-5 py-6 sm:px-8 sm:py-7">
+        <div class="ac-content min-w-0 flex-1 px-5 py-6 sm:px-8 sm:py-7">
             @if ($activePage['component'])
                 @livewire($activePage['component'], [], key('accounts-tab-'.$activePage['slug']))
             @elseif ($activePage['view'])

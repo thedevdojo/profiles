@@ -4,7 +4,7 @@
 ])
 
 @php
-    $base = 'pf-button inline-flex items-center justify-center gap-1.5 font-medium rounded-md transition duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-300 dark:focus-visible:ring-offset-zinc-900 disabled:opacity-50 disabled:cursor-not-allowed';
+    $base = 'ac-button inline-flex items-center justify-center gap-1.5 font-medium rounded-md transition duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-300 dark:focus-visible:ring-offset-zinc-900 disabled:opacity-50 disabled:cursor-not-allowed';
 
     $sizes = [
         'sm' => 'px-2.5 py-1 text-xs',

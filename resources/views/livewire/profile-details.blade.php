@@ -1,4 +1,4 @@
-<div class="pf-profile-details">
+<div class="ac-profile-details">
     <h1 class="text-[1.0625rem] font-bold tracking-tight">{{ __('accounts::ui.profile.title') }}</h1>
 
     <div class="mt-3 divide-y divide-zinc-950/[0.06] dark:divide-white/[0.06]">
@@ -35,7 +35,7 @@
                                     </div>
                                     <div>
                                         <div class="flex items-center gap-2">
-                                            <label class="pf-button inline-flex cursor-pointer items-center justify-center rounded-md border border-zinc-950/10 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 shadow-sm transition hover:bg-zinc-50 hover:text-zinc-950 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800">
+                                            <label class="ac-button inline-flex cursor-pointer items-center justify-center rounded-md border border-zinc-950/10 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 shadow-sm transition hover:bg-zinc-50 hover:text-zinc-950 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800">
                                                 {{ __('accounts::ui.profile.upload') }}
                                                 <input type="file" wire:model="avatar" accept="image/*" class="sr-only" />
                                             </label>
@@ -48,14 +48,14 @@
                                         <p class="mt-1.5 text-xs text-zinc-500 dark:text-zinc-400">
                                             {{ __('accounts::ui.profile.avatar_hint', ['size' => round(config('devdojo.accounts.avatar.max_kilobytes', 10240) / 1024)]) }}
                                         </p>
-                                        @error('avatar') <p class="pf-error mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
+                                        @error('avatar') <p class="ac-error mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
                                     </div>
                                 </div>
                             @endif
 
                             @if (\Devdojo\Accounts\Accounts::feature('name'))
                                 <x-accounts::elements.input
-                                    id="pf-name"
+                                    id="ac-name"
                                     wire:model="name"
                                     :label="__('accounts::ui.profile.name')"
                                     :placeholder="__('accounts::ui.profile.name_placeholder')"
@@ -97,7 +97,7 @@
                     <x-accounts::elements.form-card :title="filled($user->username) ? __('accounts::ui.profile.username.update') : __('accounts::ui.profile.username.set')">
                         <form wire:submit="saveUsername" class="space-y-4">
                             <x-accounts::elements.input
-                                id="pf-username"
+                                id="ac-username"
                                 wire:model="username"
                                 :placeholder="__('accounts::ui.profile.username.placeholder')"
                                 :error="$errors->first('username')"
@@ -154,7 +154,7 @@
                     <x-accounts::elements.form-card :title="__('accounts::ui.profile.email.title')">
                         <form wire:submit="requestEmailChange" class="space-y-4">
                             <x-accounts::elements.input
-                                id="pf-new-email"
+                                id="ac-new-email"
                                 type="email"
                                 wire:model="newEmail"
                                 :placeholder="__('accounts::ui.profile.email.placeholder')"
@@ -207,7 +207,7 @@
         @if ($connectedEnabled)
             <x-accounts::elements.section :title="__('accounts::ui.profile.connected.section')">
                 <x-accounts::elements.status :message="$status['connected'] ?? null" />
-                @error('connected') <p class="pf-error py-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
+                @error('connected') <p class="ac-error py-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
 
                 @foreach ($connectedAccounts as $account)
                     <div class="py-1" wire:key="connected-{{ $account->provider_slug }}">
@@ -254,12 +254,12 @@
                             x-cloak
                             x-show="open"
                             @click.outside="open = false"
-                            class="pf-menu-list absolute left-0 z-20 mt-1 w-56 overflow-hidden rounded-lg border border-zinc-950/[0.08] bg-white p-1 shadow-lg dark:border-white/10 dark:bg-zinc-900"
+                            class="ac-menu-list absolute left-0 z-20 mt-1 w-56 overflow-hidden rounded-lg border border-zinc-950/[0.08] bg-white p-1 shadow-lg dark:border-white/10 dark:bg-zinc-900"
                         >
                             @foreach ($availableProviders as $provider)
                                 <a
                                     href="{{ route('accounts.connect', ['provider' => $provider->slug]) }}"
-                                    class="pf-menu-item flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-[0.8125rem] text-zinc-700 transition hover:bg-zinc-950/[0.04] hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-white"
+                                    class="ac-menu-item flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-[0.8125rem] text-zinc-700 transition hover:bg-zinc-950/[0.04] hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-white"
                                 >
                                     <span class="flex size-4 items-center justify-center [&>svg]:size-4">{!! $provider->svg ?? '' !!}</span>
                                     {{ $provider->name }}

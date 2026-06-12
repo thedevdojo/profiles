@@ -13,7 +13,7 @@
     x-on:keydown.escape.window="open = false"
     x-cloak
     x-show="open"
-    class="pf-modal fixed inset-0 z-[60] overflow-y-auto"
+    class="ac-modal fixed inset-0 z-[60] overflow-y-auto"
     role="dialog"
     aria-modal="true"
     aria-label="{{ __('accounts::ui.nav.title') }}"

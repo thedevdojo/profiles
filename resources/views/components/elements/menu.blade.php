@@ -2,7 +2,7 @@
     'label' => null,
 ])
 
-<div x-data="{ open: false }" class="pf-menu relative">
+<div x-data="{ open: false }" class="ac-menu relative">
     <button
         type="button"
         @click="open = ! open"
@@ -28,7 +28,7 @@
         x-transition:leave="transition ease-in duration-75"
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
-        class="pf-menu-list absolute right-0 z-20 mt-1 w-48 origin-top-right overflow-hidden rounded-lg border border-zinc-950/[0.08] bg-white p-1 shadow-lg dark:border-white/10 dark:bg-zinc-900"
+        class="ac-menu-list absolute right-0 z-20 mt-1 w-48 origin-top-right overflow-hidden rounded-lg border border-zinc-950/[0.08] bg-white p-1 shadow-lg dark:border-white/10 dark:bg-zinc-900"
         role="menu"
     >
         {{ $slot }}

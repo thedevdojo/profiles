@@ -1,6 +1,6 @@
 # DevDojo Accounts
 
-**Drop-in user profile management for the TALL stack.** A complete, beautifully designed account area — profile details, avatar uploads, verified email changes, connected accounts, password management, two-factor authentication, active devices, and billing — that you can add to any Laravel + Livewire application in minutes.
+**Drop-in account management for the TALL stack.** A complete, beautifully designed account area — profile details, avatar uploads, verified email changes, connected accounts, password management, two-factor authentication, active devices, and billing — that you can add to any Laravel + Livewire application in minutes.
 
 Think Clerk's `<UserProfile />`, rebuilt natively for Tailwind, Alpine, Laravel, and Livewire.
 
@@ -354,11 +354,11 @@ php artisan vendor:publish --tag=accounts:views
 
 ### Theming hooks
 
-Every significant element carries a stable `pf-*` class (`pf-card`, `pf-sidebar`, `pf-nav-item`, `pf-section`, `pf-button`, `pf-badge`, `pf-menu`, `pf-otp-digit`, …) so you can restyle anything with plain CSS without touching the views:
+Every significant element carries a stable `ac-*` class (`ac-card`, `ac-sidebar`, `ac-nav-item`, `ac-section`, `ac-button`, `ac-badge`, `ac-menu`, `ac-otp-digit`, …) so you can restyle anything with plain CSS without touching the views:
 
 ```css
-.pf-card { border-radius: 0; }
-.pf-nav-item[aria-current="page"] { color: var(--brand); }
+.ac-card { border-radius: 0; }
+.ac-nav-item[aria-current="page"] { color: var(--brand); }
 ```
 
 Dark mode works out of the box with Tailwind's `dark:` variant.

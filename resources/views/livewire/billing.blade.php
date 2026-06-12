@@ -1,4 +1,4 @@
-<div class="pf-billing">
+<div class="ac-billing">
     <h1 class="text-[1.0625rem] font-bold tracking-tight">{{ __('accounts::ui.billing.title') }}</h1>
 
     <div class="mt-3 divide-y divide-zinc-950/[0.06] dark:divide-white/[0.06]">
@@ -60,7 +60,7 @@
         @if ($invoicesUrl && $isSubscriber)
             <x-accounts::elements.section :title="__('accounts::ui.billing.invoices')">
                 <div class="py-1">
-                    <a href="{{ $invoicesUrl }}" class="pf-action-row group -mx-2 flex items-center gap-2 rounded-md px-2 py-1.5 text-[0.8125rem] font-medium text-zinc-600 transition hover:bg-zinc-950/[0.03] hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-white">
+                    <a href="{{ $invoicesUrl }}" class="ac-action-row group -mx-2 flex items-center gap-2 rounded-md px-2 py-1.5 text-[0.8125rem] font-medium text-zinc-600 transition hover:bg-zinc-950/[0.03] hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-white">
                         <svg class="size-3.5 text-zinc-400 transition group-hover:text-zinc-600 dark:group-hover:text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
                         {{ __('accounts::ui.billing.view_invoices') }}
                     </a>

@@ -1,4 +1,4 @@
-<div class="pf-security">
+<div class="ac-security">
     <h1 class="text-[1.0625rem] font-bold tracking-tight">{{ __('accounts::ui.security.title') }}</h1>
 
     <div class="mt-3 divide-y divide-zinc-950/[0.06] dark:divide-white/[0.06]">
@@ -26,7 +26,7 @@
                         <form wire:submit="savePassword" class="space-y-4">
                             @if (filled($user->password))
                                 <x-accounts::elements.input
-                                    id="pf-current-password"
+                                    id="ac-current-password"
                                     type="password"
                                     wire:model="current_password"
                                     :label="__('accounts::ui.security.password.current')"
@@ -36,7 +36,7 @@
                             @endif
 
                             <x-accounts::elements.input
-                                id="pf-new-password"
+                                id="ac-new-password"
                                 type="password"
                                 wire:model="password"
                                 :label="__('accounts::ui.security.password.new')"
@@ -45,7 +45,7 @@
                             />
 
                             <x-accounts::elements.input
-                                id="pf-confirm-password"
+                                id="ac-confirm-password"
                                 type="password"
                                 wire:model="password_confirmation"
                                 :label="__('accounts::ui.security.password.confirm')"
@@ -134,7 +134,7 @@
                     <x-accounts::elements.form-card :title="__('accounts::ui.security.two_factor.recovery.title')">
                         <p class="text-[0.8125rem] text-zinc-600 dark:text-zinc-400">{{ __('accounts::ui.security.two_factor.recovery.hint') }}</p>
 
-                        <div class="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 rounded-lg border border-zinc-950/[0.08] bg-white p-4 font-mono text-xs dark:border-white/10 dark:bg-zinc-900 sm:grid-cols-2" id="pf-recovery-codes">
+                        <div class="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 rounded-lg border border-zinc-950/[0.08] bg-white p-4 font-mono text-xs dark:border-white/10 dark:bg-zinc-900 sm:grid-cols-2" id="ac-recovery-codes">
                             @foreach ($recoveryCodes as $recoveryCode)
                                 <span>{{ $recoveryCode }}</span>
                             @endforeach
@@ -275,7 +275,7 @@
                     >
                         <div class="mt-4 space-y-4" x-data="{ phrase: '' }">
                             <x-accounts::elements.input
-                                id="pf-delete-phrase"
+                                id="ac-delete-phrase"
                                 wire:model="confirmPhrase"
                                 x-model="phrase"
                                 :label="__('accounts::ui.security.delete.type_to_confirm', ['phrase' => __('accounts::ui.security.delete.phrase')])"
@@ -285,7 +285,7 @@
 
                             @if (filled($user->password))
                                 <x-accounts::elements.input
-                                    id="pf-delete-password"
+                                    id="ac-delete-password"
                                     type="password"
                                     wire:model="deletePassword"
                                     :label="__('accounts::ui.security.delete.password')"

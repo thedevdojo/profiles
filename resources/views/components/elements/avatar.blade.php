@@ -20,5 +20,5 @@
     src="{{ $url }}"
     alt="{{ $user->name ?? '' }}"
     draggable="false"
-    {{ $attributes->class(['pf-avatar shrink-0 rounded-full object-cover bg-zinc-100 dark:bg-zinc-800', $sizes[$size] ?? $sizes['md']]) }}
+    {{ $attributes->class(['ac-avatar shrink-0 rounded-full object-cover bg-zinc-100 dark:bg-zinc-800', $sizes[$size] ?? $sizes['md']]) }}
 />

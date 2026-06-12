@@ -50,7 +50,7 @@
         },
     }"
     x-on:accounts-otp-clear.window="clear()"
-    {{ $attributes->class(['pf-otp']) }}
+    {{ $attributes->class(['ac-otp']) }}
 >
     <div class="flex items-center gap-1.5" @paste="handlePaste($event)">
         @foreach (range(0, 5) as $i)
@@ -65,7 +65,7 @@
                 maxlength="1"
                 aria-label="{{ __('Digit :number', ['number' => $i + 1]) }}"
                 @class([
-                    'pf-otp-digit size-9 rounded-md border bg-white text-center text-sm font-semibold text-zinc-950 shadow-sm transition focus:outline-none focus:ring-2 dark:bg-zinc-900 dark:text-white',
+                    'ac-otp-digit size-9 rounded-md border bg-white text-center text-sm font-semibold text-zinc-950 shadow-sm transition focus:outline-none focus:ring-2 dark:bg-zinc-900 dark:text-white',
                     'border-zinc-950/10 focus:border-zinc-950/30 focus:ring-zinc-950/10 dark:border-white/10 dark:focus:ring-white/20' => ! $error,
                     'border-red-500 focus:border-red-500 focus:ring-red-500/20' => $error,
                 ])
@@ -74,6 +74,6 @@
     </div>
 
     @if ($error)
-        <p class="pf-error mt-1.5 text-xs text-red-600 dark:text-red-400">{{ $error }}</p>
+        <p class="ac-error mt-1.5 text-xs text-red-600 dark:text-red-400">{{ $error }}</p>
     @endif
 </div>

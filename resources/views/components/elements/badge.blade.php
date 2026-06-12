@@ -11,6 +11,6 @@
     ];
 @endphp
 
-<span {{ $attributes->class(['pf-badge inline-flex items-center rounded px-1.5 py-0.5 text-[0.6875rem] font-medium leading-none', $variants[$variant] ?? $variants['neutral']]) }}>
+<span {{ $attributes->class(['ac-badge inline-flex items-center rounded px-1.5 py-0.5 text-[0.6875rem] font-medium leading-none', $variants[$variant] ?? $variants['neutral']]) }}>
     {{ $slot }}
 </span>
