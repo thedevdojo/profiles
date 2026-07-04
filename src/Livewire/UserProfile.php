@@ -8,7 +8,7 @@ use Livewire\Component;
 /**
  * The account area shell: sidebar navigation + the active tab. Embed it
  * anywhere with <livewire:accounts.user-profile /> or render it inside the
- * provided modal with <x-accounts::user-profile-modal />.
+ * provided modal with <x-accounts::user-profile mode="modal" />.
  */
 class UserProfile extends Component
 {
@@ -17,6 +17,9 @@ class UserProfile extends Component
 
     /** Whether the component is mounted as its own page (deep-linkable tabs). */
     public bool $standalone = false;
+
+    /** Whether the component is rendered inside the modal mount (adds a min-height). */
+    public bool $modal = false;
 
     public function mount(?string $tab = null): void
     {

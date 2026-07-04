@@ -15,7 +15,7 @@
         </div>
     @endif
 
-    <div class="flex flex-col sm:flex-row">
+    <div @class(['flex flex-col sm:flex-row', 'sm:min-h-[28rem]' => $modal])>
 
         {{-- Sidebar --}}
         <aside class="ac-sidebar shrink-0 border-b border-zinc-950/[0.06] bg-zinc-50/80 px-4 py-5 dark:border-white/[0.06] dark:bg-white/[0.02] sm:w-56 sm:border-b-0 sm:border-r sm:px-4 sm:py-6">

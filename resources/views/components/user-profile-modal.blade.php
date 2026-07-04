@@ -4,11 +4,18 @@
 
         <button x-data @click="$dispatch('accounts-open-modal')">Account</button>
 
-    The <x-accounts::user-button mode="modal" /> dropdown opens it
-    automatically from its "Manage account" item.
+    Pass :open="true" to have it open on page load. The
+    <x-accounts::user-button mode="modal" /> dropdown opens it automatically
+    from its "Manage account" item. Also reachable as
+    <x-accounts::user-profile mode="modal" />.
 --}}
+@props([
+    'tab' => null,
+    'open' => false,
+])
+
 <div
-    x-data="{ open: false }"
+    x-data="{ open: @js((bool) $open) }"
     x-on:accounts-open-modal.window="open = true"
     x-on:keydown.escape.window="open = false"
     x-cloak
@@ -31,7 +38,7 @@
         aria-hidden="true"
     ></div>
 
-    <div class="relative flex min-h-full items-start justify-center p-4 pt-12 sm:pt-20">
+    <div class="relative flex min-h-full items-start justify-center p-4 pt-12 sm:items-center sm:p-6 sm:pt-12">
         <div
             x-show="open"
             x-transition:enter="transition ease-out duration-200"
@@ -53,7 +60,7 @@
                 </svg>
             </button>
 
-            <livewire:accounts.user-profile />
+            <livewire:accounts.user-profile :tab="$tab ?? 'profile'" :modal="true" />
         </div>
     </div>
 </div>

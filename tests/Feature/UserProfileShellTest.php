@@ -124,6 +124,45 @@ it('hides runtime pages when the visibility gate fails', function () {
     Accounts::flushPages();
 });
 
+it('renders inline without the modal shell by default', function () {
+    loginAsUser();
+
+    $this->blade('<x-accounts::user-profile />')
+        ->assertSee('ac-card', false)
+        ->assertDontSee('ac-modal');
+});
+
+it('renders the modal shell when mode is modal', function () {
+    loginAsUser();
+
+    $this->blade('<x-accounts::user-profile mode="modal" />')
+        ->assertSee('ac-modal', false)
+        ->assertSee('role="dialog"', false)
+        ->assertSee('{ open: false }', false)
+        ->assertSee('sm:min-h-[28rem]', false);
+});
+
+it('opens the modal on page load when open is true', function () {
+    loginAsUser();
+
+    $this->blade('<x-accounts::user-profile mode="modal" :open="true" />')
+        ->assertSee('{ open: true }', false);
+});
+
+it('passes the tab through to the modal', function () {
+    loginAsUser();
+
+    $this->blade('<x-accounts::user-profile mode="modal" tab="security" />')
+        ->assertSee('Password');
+});
+
+it('does not apply the modal min-height when embedded inline', function () {
+    loginAsUser();
+
+    Livewire::test(UserProfile::class)
+        ->assertDontSeeHtml('sm:min-h-[28rem]');
+});
+
 it('resolves every component alias in both directions', function () {
     $registry = app(ComponentRegistry::class);
 

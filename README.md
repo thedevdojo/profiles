@@ -128,15 +128,26 @@ Drop the component into any existing page:
 
 ### 3. As a modal
 
-Include the modal once (e.g. in your layout), then open it from anywhere:
+The same component can render as a modal on top of everything else — just flip the `mode` prop. Include it once (e.g. in your layout), then open it from anywhere:
 
 ```blade
-<x-accounts::user-profile-modal />
+<x-accounts::user-profile mode="modal" />
 
 <button x-data @click="$dispatch('accounts-open-modal')">
     Account settings
 </button>
 ```
+
+Want it open as soon as the page loads (e.g. on a dedicated settings route)?
+
+```blade
+<x-accounts::user-profile mode="modal" :open="true" />
+
+{{-- and it can still start on a specific tab --}}
+<x-accounts::user-profile mode="modal" tab="security" />
+```
+
+The modal centers itself, keeps a comfortable minimum height, closes on <kbd>Esc</kbd> or backdrop click, and is scrollable when a tab is taller than the viewport. `<x-accounts::user-profile-modal />` still works and accepts the same `tab` / `open` props.
 
 ### The user button
 
