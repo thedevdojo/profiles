@@ -70,6 +70,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Billing
+    |--------------------------------------------------------------------------
+    |
+    | append_view: an optional app view rendered below the package's billing
+    | summary — the seam for legacy billing providers, usage meters, or
+    | credits without forking the tab.
+    |
+    */
+
+    'billing' => [
+        'append_view' => null,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Email Changes
     |--------------------------------------------------------------------------
     |

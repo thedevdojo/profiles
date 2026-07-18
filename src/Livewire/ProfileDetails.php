@@ -2,13 +2,13 @@
 
 namespace Devdojo\Accounts\Livewire;
 
+use Devdojo\Accounts\Accounts;
 use Devdojo\Accounts\Events\ConnectedAccountDisconnected;
 use Devdojo\Accounts\Events\EmailChanged;
 use Devdojo\Accounts\Events\EmailChangeRequested;
 use Devdojo\Accounts\Events\ProfileUpdated;
 use Devdojo\Accounts\Models\PendingEmailChange;
 use Devdojo\Accounts\Notifications\EmailChangeVerification;
-use Devdojo\Accounts\Accounts;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;

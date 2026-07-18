@@ -146,7 +146,7 @@ return [
         'title' => 'Billing',
         'plan' => 'Current plan',
         'free' => 'Free',
-        'no_subscription' => 'You are not subscribed to any plan.',
+        'no_subscription' => 'You are on the free plan — upgrade whenever you are ready.',
         'view_plans' => 'View plans',
         'manage' => 'Manage subscription',
         'invoices' => 'Invoices',
@@ -155,6 +155,8 @@ return [
         'renews' => 'Renews :date',
         'ends' => 'Ends :date',
         'trial_ends' => 'Trial ends :date',
+        'upgrade' => 'Upgrade',
+        'portal_hint' => 'Payment methods, invoices, and cancellation are handled in the secure billing portal.',
         'cycle' => [
             'month' => 'Monthly',
             'year' => 'Yearly',

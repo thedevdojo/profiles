@@ -2,8 +2,8 @@
 
 namespace Devdojo\Accounts\Http\Controllers;
 
-use Devdojo\Auth\Models\SocialProviderUser;
 use Devdojo\Accounts\Accounts;
+use Devdojo\Auth\Models\SocialProviderUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Laravel\Socialite\Facades\Socialite;
