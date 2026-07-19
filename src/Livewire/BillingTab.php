@@ -52,12 +52,19 @@ class BillingTab extends Component
             }
         }
 
-        // The plan's display price for the subscribed cycle, when known.
+        // The plan's display price for the subscribed cycle, when known. A
+        // one-time (lifetime) purchase shows its one-off price with no
+        // per-period suffix.
         $price = null;
         if ($plan && $subscription) {
-            $amount = $subscription->cycle === 'year' ? $plan->yearly_price : $plan->monthly_price;
+            [$amount, $suffix] = match ($subscription->cycle) {
+                'year' => [$plan->yearly_price, '/year'],
+                'onetime' => [$plan->onetime_price, ''],
+                default => [$plan->monthly_price, '/month'],
+            };
+
             if (is_numeric($amount)) {
-                $price = ($plan->currency ?? '$').$amount.($subscription->cycle === 'year' ? '/year' : '/month');
+                $price = ($plan->currency ?? '$').$amount.$suffix;
             }
         }
 
