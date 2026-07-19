@@ -25,11 +25,46 @@
             </div>
 
             {{-- Mobile nav --}}
-            <div x-data="{ open: false }" class="relative mt-4 sm:hidden">
+            <div
+                x-data="{
+                    open: false,
+                    close(focusTrigger = false) {
+                        if (! this.open) return;
+                        this.open = false;
+                        if (focusTrigger) this.$refs.trigger.focus();
+                    },
+                    move(step) {
+                        if (! this.open) {
+                            this.open = true;
+                            this.$nextTick(() => this.focusItem(step));
+                            return;
+                        }
+                        this.focusItem(step);
+                    },
+                    focusItem(step) {
+                        const items = Array.from(this.$refs.menu.querySelectorAll('[role=menuitem]'));
+                        if (! items.length) return;
+                        const current = items.indexOf(document.activeElement);
+                        const next = current === -1
+                            ? (step > 0 ? 0 : items.length - 1)
+                            : (current + step + items.length) % items.length;
+                        items[next].focus();
+                    },
+                }"
+                class="relative mt-4 sm:hidden"
+                {{-- Only swallow Escape while the dropdown is open, so a
+                     second press still reaches the modal shell's
+                     keydown.escape.window listener. --}}
+                @keydown.escape="if (open) { $event.stopPropagation(); $event.preventDefault(); close(true); }"
+                @keydown.arrow-down.prevent="move(1)"
+                @keydown.arrow-up.prevent="move(-1)"
+            >
                 <button
+                    x-ref="trigger"
                     type="button"
                     @click="open = ! open"
                     class="flex w-full items-center justify-between rounded-md border border-zinc-950/10 bg-white px-3 py-2 text-[0.8125rem] font-medium dark:border-white/10 dark:bg-zinc-900"
+                    aria-haspopup="true"
                     :aria-expanded="open"
                 >
                     <span class="flex items-center gap-2">
@@ -39,17 +74,22 @@
                     <svg class="size-4 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
                 <div
+                    x-ref="menu"
                     x-cloak
                     x-show="open"
-                    @click.outside="open = false"
-                    @click="open = false"
+                    @click.outside="close()"
+                    @click="close()"
                     class="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-zinc-950/[0.08] bg-white p-1 shadow-lg dark:border-white/10 dark:bg-zinc-900"
+                    role="menu"
+                    aria-label="{{ __('accounts::ui.nav.title') }}"
                 >
                     @foreach ($pages as $page)
                         <button
                             type="button"
                             wire:click="switchTab('{{ $page['slug'] }}')"
-                            class="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[0.8125rem] {{ $tab === $page['slug'] ? 'bg-zinc-950/[0.05] font-medium dark:bg-white/10' : 'text-zinc-600 dark:text-zinc-300' }}"
+                            class="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[0.8125rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-300 {{ $tab === $page['slug'] ? 'bg-zinc-950/[0.05] font-medium dark:bg-white/10' : 'text-zinc-600 dark:text-zinc-300' }}"
+                            role="menuitem"
+                            @if ($tab === $page['slug']) aria-current="page" @endif
                         >
                             <span class="size-4 text-zinc-500 [&>svg]:size-4">{!! $page['icon'] !!}</span>
                             {{ $page['label'] }}
