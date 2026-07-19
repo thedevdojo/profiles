@@ -17,6 +17,14 @@ class Accounts
     protected static array $registeredPages = [];
 
     /**
+     * Container key under which the computed pages() array is memoized for
+     * the rest of the request. The cache rides on the application instance —
+     * not a static property — so it can never leak across requests in
+     * long-running runtimes (Octane, queue workers) or across tests.
+     */
+    protected const PAGES_CACHE_KEY = 'devdojo.accounts.pages';
+
+    /**
      * Determine whether a feature section is enabled in config.
      */
     public static function feature(string $key): bool
@@ -40,6 +48,8 @@ class Accounts
     public static function registerPage(array $page): void
     {
         static::$registeredPages[] = $page;
+
+        static::forgetPagesCache();
     }
 
     /**
@@ -48,6 +58,16 @@ class Accounts
     public static function flushPages(): void
     {
         static::$registeredPages = [];
+
+        static::forgetPagesCache();
+    }
+
+    /**
+     * Drop the per-request pages() memo so the next call recomputes.
+     */
+    protected static function forgetPagesCache(): void
+    {
+        app()->forgetInstance(static::PAGES_CACHE_KEY);
     }
 
     /**
@@ -133,9 +153,30 @@ class Accounts
     /**
      * The pages (tabs) of the account area, in display order.
      *
+     * Memoized per request: the shell calls this several times per render
+     * (mount, nav, active-page resolution), and recomputing would re-run
+     * every translation and every registered page's 'when' gate — often a
+     * permission check — each time. registerPage()/flushPages() invalidate.
+     *
      * @return array<int, array{slug: string, label: string, icon: string, component: ?string, view: ?string}>
      */
     public static function pages(): array
+    {
+        $app = app();
+
+        if (! $app->bound(static::PAGES_CACHE_KEY)) {
+            $app->instance(static::PAGES_CACHE_KEY, static::resolvePages());
+        }
+
+        return $app->make(static::PAGES_CACHE_KEY);
+    }
+
+    /**
+     * Compute the pages array from scratch.
+     *
+     * @return array<int, array{slug: string, label: string, icon: string, component: ?string, view: ?string}>
+     */
+    protected static function resolvePages(): array
     {
         $pages = [
             [
