@@ -3,7 +3,7 @@
 
     <div class="mt-3 divide-y divide-zinc-950/[0.06] dark:divide-white/[0.06]">
 
-        <x-accounts::elements.section :title="__('accounts::ui.billing.plan')">
+        <x-accounts::elements.section :title="__('accounts::ui.billing.plan')" stacked>
             @if ($isSubscriber && $plan)
                 <div class="rounded-xl border border-zinc-950/[0.08] bg-zinc-50/60 p-4 dark:border-white/10 dark:bg-white/[0.03]">
                     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -75,7 +75,7 @@
         </x-accounts::elements.section>
 
         @if ($invoicesUrl && $isSubscriber)
-            <x-accounts::elements.section :title="__('accounts::ui.billing.invoices')">
+            <x-accounts::elements.section :title="__('accounts::ui.billing.invoices')" stacked>
                 <div class="py-1">
                     <a href="{{ $invoicesUrl }}" class="ac-action-row group -mx-2 flex items-center gap-2 rounded-md px-2 py-1.5 text-[0.8125rem] font-medium text-zinc-600 transition hover:bg-zinc-950/[0.03] hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-white">
                         <svg class="size-3.5 text-zinc-400 transition group-hover:text-zinc-600 dark:group-hover:text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>

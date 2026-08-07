@@ -1,9 +1,15 @@
 @props([
     'title',
     'danger' => false,
+    // Full-width rows: the title sits above its content instead of in a
+    // fixed left label column. For sections whose content is a wide card.
+    'stacked' => false,
 ])
 
-<div {{ $attributes->class(['ac-section grid grid-cols-1 gap-x-8 gap-y-3 py-5 sm:grid-cols-[11rem_minmax(0,1fr)]']) }}>
+<div {{ $attributes->class([
+    'ac-section grid grid-cols-1 gap-x-8 gap-y-3 py-5',
+    'sm:grid-cols-[11rem_minmax(0,1fr)]' => ! $stacked,
+]) }}>
     <div>
         <h3 @class([
             'ac-section-title text-[0.8125rem] font-medium',
