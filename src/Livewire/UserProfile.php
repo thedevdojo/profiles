@@ -18,7 +18,7 @@ class UserProfile extends Component
     /** Whether the component is mounted as its own page (deep-linkable tabs). */
     public bool $standalone = false;
 
-    /** Whether the component is rendered inside the modal mount (adds a min-height). */
+    /** Whether the component is rendered inside the modal mount (adds a close button). */
     public bool $modal = false;
 
     public function mount(?string $tab = null): void
@@ -41,11 +41,42 @@ class UserProfile extends Component
         }
     }
 
+    /**
+     * Switch to a top tab (section): opens its first page.
+     */
+    public function switchSection(string $section): void
+    {
+        foreach (Accounts::pages() as $page) {
+            if ($page['section'] === $section) {
+                $this->switchTab($page['slug']);
+
+                return;
+            }
+        }
+    }
+
     public function render()
     {
+        $activePage = Accounts::page($this->tab) ?? Accounts::page('profile');
+
+        // The active section's pages, bucketed by group in order of first
+        // appearance — the sidebar renders one block per group.
+        $groups = [];
+        foreach (Accounts::pages() as $page) {
+            if ($page['section'] !== $activePage['section']) {
+                continue;
+            }
+
+            $key = $page['group'] ?? '';
+            $groups[$key] ??= ['label' => $page['group'], 'pages' => []];
+            $groups[$key]['pages'][] = $page;
+        }
+
         return view('accounts::livewire.user-profile', [
-            'pages' => Accounts::pages(),
-            'activePage' => Accounts::page($this->tab) ?? Accounts::page('profile'),
+            'pages' => array_merge(...array_column($groups, 'pages')),
+            'groups' => array_values($groups),
+            'sections' => Accounts::sections(),
+            'activePage' => $activePage,
         ]);
     }
 }

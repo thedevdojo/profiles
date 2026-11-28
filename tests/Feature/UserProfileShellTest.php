@@ -1,12 +1,12 @@
 <?php
 
+use Devdojo\Accounts\Accounts;
 use Devdojo\Accounts\Livewire\BillingTab;
 use Devdojo\Accounts\Livewire\ProfileDetails;
 use Devdojo\Accounts\Livewire\Security;
 use Devdojo\Accounts\Livewire\UserButton;
 use Devdojo\Accounts\Livewire\UserProfile;
 use Devdojo\Accounts\Livewire\UserProfilePage;
-use Devdojo\Accounts\Accounts;
 use Livewire\Livewire;
 use Livewire\Mechanisms\ComponentRegistry;
 
@@ -139,7 +139,7 @@ it('renders the modal shell when mode is modal', function () {
         ->assertSee('ac-modal', false)
         ->assertSee('role="dialog"', false)
         ->assertSee('{ open: false }', false)
-        ->assertSee('sm:min-h-[28rem]', false);
+        ->assertSee('$dispatch(\'accounts-close-modal\')', false);
 });
 
 it('opens the modal on page load when open is true', function () {
@@ -179,4 +179,30 @@ it('resolves every component alias in both directions', function () {
         expect($registry->getClass($alias))->toBe($class);
         expect($registry->getName($class))->toBe($alias);
     }
+});
+
+it('renders sections as top tabs and switches to a section\'s first page', function () {
+    view()->addNamespace('test-fixtures', __DIR__.'/../Fixtures/views');
+
+    config(['devdojo.accounts.navigation.default_section' => 'Account Settings']);
+
+    Accounts::flushPages();
+    Accounts::registerPage(['slug' => 'invoices', 'label' => 'Invoices', 'view' => 'test-fixtures::custom-page', 'section' => 'Billing & Usage']);
+    Accounts::registerPage(['slug' => 'usage', 'label' => 'Usage Meter', 'view' => 'test-fixtures::custom-page', 'section' => 'Billing & Usage', 'group' => 'Metering']);
+
+    loginAsUser();
+
+    Livewire::test(UserProfile::class)
+        ->assertSee('Account Settings')
+        ->assertSee('Billing &amp; Usage', false)
+        ->assertDontSee('Metering')
+        ->call('switchSection', 'Billing & Usage')
+        ->assertSet('tab', 'invoices')
+        ->assertSee('Metering')
+        ->call('switchSection', 'Nope')
+        ->assertSet('tab', 'invoices');
+
+    expect(Accounts::sections())->toBe(['Account Settings', 'Billing & Usage']);
+
+    Accounts::flushPages();
 });

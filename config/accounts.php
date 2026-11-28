@@ -26,6 +26,29 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Navigation
+    |--------------------------------------------------------------------------
+    |
+    | Pages may declare a `section` (each distinct section becomes a tab
+    | across the top of the account area once there is more than one) and a
+    | `group` (a labelled block in the sidebar). Pages without a section
+    | land in `default_section` (null = the translated "Account").
+    |
+    | back:  ['label' => 'Back to My App', 'url' => '/dashboard'] adds a back
+    |        link to the full-page area's top bar.
+    | links: [['label' => 'Docs', 'url' => '/docs', 'icon' => '<svg…>'], …]
+    |        renders a small block of links at the foot of the sidebar.
+    |
+    */
+
+    'navigation' => [
+        'default_section' => null,
+        'back' => null,
+        'links' => [],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Features
     |--------------------------------------------------------------------------
     |

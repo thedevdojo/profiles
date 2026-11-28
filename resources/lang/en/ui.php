@@ -5,6 +5,10 @@ return [
     'nav' => [
         'title' => 'Account',
         'subtitle' => 'Manage your account info.',
+        'default_section' => 'Account',
+        'search' => 'Search settings…',
+        'no_results' => 'No matching settings.',
+        'back' => 'Back to :app',
         'profile' => 'Profile',
         'security' => 'Security',
         'billing' => 'Billing',

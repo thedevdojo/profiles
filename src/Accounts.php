@@ -43,6 +43,8 @@ class Accounts
      *         'icon' => '<svg …>',
      *         'view' => 'pages.account.api-keys',   // or 'component' => alias
      *         'when' => fn () => auth()->user()?->can('manage-api-keys'),
+     *         'section' => 'Developers',   // optional top tab (default: nav.default_section)
+     *         'group' => 'developer',      // optional sidebar group; a divider separates groups
      *     ]);
      */
     public static function registerPage(array $page): void
@@ -158,7 +160,7 @@ class Accounts
      * every translation and every registered page's 'when' gate — often a
      * permission check — each time. registerPage()/flushPages() invalidate.
      *
-     * @return array<int, array{slug: string, label: string, icon: string, component: ?string, view: ?string}>
+     * @return array<int, array{slug: string, label: string, icon: string, component: ?string, view: ?string, section: string, group: ?string}>
      */
     public static function pages(): array
     {
@@ -174,7 +176,7 @@ class Accounts
     /**
      * Compute the pages array from scratch.
      *
-     * @return array<int, array{slug: string, label: string, icon: string, component: ?string, view: ?string}>
+     * @return array<int, array{slug: string, label: string, icon: string, component: ?string, view: ?string, section: string, group: ?string}>
      */
     protected static function resolvePages(): array
     {
@@ -221,10 +223,27 @@ class Accounts
                 'icon' => $page['icon'] ?? static::icon('square-plus'),
                 'component' => $page['component'] ?? null,
                 'view' => $page['view'] ?? null,
+                'section' => $page['section'] ?? null,
+                'group' => $page['group'] ?? null,
             ];
         }
 
-        return $pages;
+        // Pages without a section share the default one (the top tab label).
+        return array_map(fn (array $page) => array_merge($page, [
+            'section' => $page['section'] ?? (config('devdojo.accounts.navigation.default_section') ?: __('accounts::ui.nav.default_section')),
+            'group' => $page['group'] ?? null,
+        ]), $pages);
+    }
+
+    /**
+     * The distinct page sections (rendered as top tabs when there is more
+     * than one), in the order their first page appears.
+     *
+     * @return array<int, string>
+     */
+    public static function sections(): array
+    {
+        return array_values(array_unique(array_column(static::pages(), 'section')));
     }
 
     /**

@@ -23,8 +23,8 @@
     @livewireStyles
 </head>
 <body class="h-full bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-white">
-    <main class="flex min-h-full flex-col items-center px-4 py-10 sm:py-16">
-        <div class="w-full max-w-4xl">
+    <main class="h-dvh p-2 sm:p-6">
+        <div class="mx-auto h-full w-full max-w-6xl">
             {{ $slot }}
         </div>
     </main>

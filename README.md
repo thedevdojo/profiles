@@ -147,7 +147,7 @@ Want it open as soon as the page loads (e.g. on a dedicated settings route)?
 <x-accounts::user-profile mode="modal" tab="security" />
 ```
 
-The modal centers itself, keeps a comfortable minimum height, closes on <kbd>Esc</kbd> or backdrop click, and is scrollable when a tab is taller than the viewport. `<x-accounts::user-profile-modal />` still works and accepts the same `tab` / `open` props.
+The modal fills the viewport (inset from its edges), closes on <kbd>Esc</kbd>, backdrop click, or its top-bar close button, and scrolls the sidebar and the tab independently. `<x-accounts::user-profile-modal />` still works and accepts the same `tab` / `open` props.
 
 ### The user button
 
@@ -275,6 +275,32 @@ Accounts::registerPage([
     'when' => fn () => auth()->user()?->can('import-posts'),
 ]);
 ```
+
+### Sections, groups, and the top bar
+
+Give a page a `section` and it gets its own tab across the top of the account area (the tabs appear once there are two or more sections; clicking one opens its first page). A `group` gives the page a labelled block in the sidebar. Pages without a section — including the built-in Profile and Security — share `navigation.default_section`.
+
+```php
+Accounts::registerPage([
+    'slug' => 'invoices',
+    'label' => 'Invoices',
+    'view' => 'pages.account.invoices',
+    'section' => 'Billing & Usage',   // top tab
+    'group' => 'History',             // sidebar heading
+]);
+```
+
+```php
+'navigation' => [
+    'default_section' => 'Account Settings',
+    'back' => ['label' => 'Back to My App', 'url' => '/dashboard'],  // full-page top bar link
+    'links' => [                                                      // sidebar footer links
+        ['label' => 'Docs', 'url' => '/docs', 'icon' => '<svg …>'],
+    ],
+],
+```
+
+With more than five pages the sidebar grows a search box (focus it with <kbd>/</kbd>) that searches every section.
 
 ---
 
